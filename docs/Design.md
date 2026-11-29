@@ -205,13 +205,18 @@ This document describes the architectural principles and design philosophy of Py
 
 For related information, see:
 
+* [API_Reference.md](API_Reference.md)
 * [Caching.md](Caching.md)
+* [ExceptionModeling.md](ExceptionModeling.md)
+* [Finance.md](Finance.md)
+* [GUI.md](GUI.md)
+* [Integrations.md](Integrations.md)
 * [Logging.md](Logging.md)
-* [Sessions.md](Sessions.md)
+* [Market.md](Market.md)
+* [Nagios.md](Nagios.md)
 * [Networking.md](Networking.md)
+* [Sessions.md](Sessions.md)
+* [Troubleshooting.md](Troubleshooting.md)
 * [Weather.md](Weather.md)
-* Weather.md
-* API_Reference.md
-* Troubleshooting.md
 
 The principles documented here should guide all future development within the PythonTools project.

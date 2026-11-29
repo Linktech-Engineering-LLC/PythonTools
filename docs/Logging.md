@@ -252,12 +252,18 @@ This document describes the logging architecture used by PythonTools.
 
 For related information, see:
 
+* [API_Reference.md](API_Reference.md)
 * [Caching.md](Caching.md)
 * [Design.md](Design.md)
-* [Sessions.md](Sessions.md)
+* [ExceptionModeling.md](ExceptionModeling.md)
+* [Finance.md](Finance.md)
+* [GUI.md](GUI.md)
+* [Integrations.md](Integrations.md)
+* [Market.md](Market.md)
+* [Nagios.md](Nagios.md)
 * [Networking.md](Networking.md)
+* [Sessions.md](Sessions.md)
+* [Troubleshooting.md](Troubleshooting.md)
 * [Weather.md](Weather.md)
-* API_Reference.md
-* Troubleshooting.md
 
 Logging behavior documented here is intended to remain stable across all consuming applications.

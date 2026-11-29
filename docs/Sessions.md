@@ -285,12 +285,18 @@ This document describes the session architecture used by PythonTools.
 
 For related information, see:
 
+* [API_Reference.md](API_Reference.md)
 * [Caching.md](Caching.md)
 * [Design.md](Design.md)
+* [ExceptionModeling.md](ExceptionModeling.md)
+* [Finance.md](Finance.md)
+* [GUI.md](GUI.md)
+* [Integrations.md](Integrations.md)
 * [Logging.md](Logging.md)
+* [Market.md](Market.md)
+* [Nagios.md](Nagios.md)
 * [Networking.md](Networking.md)
+* [Troubleshooting.md](Troubleshooting.md)
 * [Weather.md](Weather.md)
-* API_Reference.md
-* Troubleshooting.md
 
 Session behavior documented here is intended to remain stable across all consuming applications.

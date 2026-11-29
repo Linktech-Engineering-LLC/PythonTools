@@ -324,12 +324,18 @@ This document describes the weather architecture used by PythonTools.
 
 For related information, see:
 
+* [API_Reference.md](API_Reference.md)
 * [Caching.md](Caching.md)
 * [Design.md](Design.md)
+* [ExceptionModeling.md](ExceptionModeling.md)
+* [Finance.md](Finance.md)
+* [GUI.md](GUI.md)
+* [Integrations.md](Integrations.md)
 * [Logging.md](Logging.md)
+* [Market.md](Market.md)
+* [Nagios.md](Nagios.md)
 * [Networking.md](Networking.md)
 * [Sessions.md](Sessions.md)
-* API_Reference.md
-* Troubleshooting.md
+* [Troubleshooting.md](Troubleshooting.md)
 
 Weather providers may evolve over time, but the normalized schema and provider abstraction model are intended to remain stable.

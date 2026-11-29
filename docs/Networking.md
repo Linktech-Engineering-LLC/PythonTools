@@ -282,12 +282,18 @@ This document describes the networking architecture used by PythonTools.
 
 For related information, see:
 
+* [API_Reference.md](API_Reference.md)
 * [Caching.md](Caching.md)
 * [Design.md](Design.md)
+* [ExceptionModeling.md](ExceptionModeling.md)
+* [Finance.md](Finance.md)
+* [GUI.md](GUI.md)
+* [Integrations.md](Integrations.md)
 * [Logging.md](Logging.md)
+* [Market.md](Market.md)
+* [Nagios.md](Nagios.md)
 * [Sessions.md](Sessions.md)
+* [Troubleshooting.md](Troubleshooting.md)
 * [Weather.md](Weather.md)
-* API_Reference.md
-* Troubleshooting.md
 
 Networking provides communication primitives and transport capabilities that support multiple Linktech Engineering applications.

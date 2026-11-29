@@ -214,23 +214,43 @@ Roadmap priorities may evolve as ecosystem requirements change.
 
 ## 10. Documentation
 
-Additional documentation is maintained within the `docs/` directory.
+Additional documentation is maintained within the /docs/ directory.
 
-Planned documentation topics include:
+Documentation is organized into three primary areas:
 
-* [Design](docs/Design.md)
+### Core Modules
+
+Foundational, application-agnostic services used throughout the library.
+
 * [Logging](docs/Logging.md)
 * [Sessions](docs/Sessions.md)
 * [Networking](docs/Networking.md)
 * [Caching](docs/Caching.md)
+* [Exception Modeling](docs/ExceptionModeling.md)
+
+### Domain Modules
+
+Reusable modules that provide functionality for specific technical
+domains while remaining independent of any particular application.
+
 * [Weather](docs/Weather.md)
-* Nagios
-* Market
-* GUI
-* Exception Modeling
-* API Reference
-* Integrations
-* Troubleshooting
+* [Nagios](docs/Nagios.md)
+* [Market](docs/Market.md)
+* [Finance](docs/Finance.md)
+* [GUI](docs/GUI.md)
+
+### Library Documentation
+
+Documentation covering architecture, integration, and library-wide
+usage patterns.
+
+* [Design](docs/Design.md)
+* [API Reference](docs/API_Reference.md)
+* [Integrations](docs/Integrations.md)
+* [Troubleshooting](docs/Troubleshooting.md)
+
+Future documentation for additional UI-related modules will be added
+as those components mature.
 
 This README serves as the primary project overview.
 
