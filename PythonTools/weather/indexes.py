@@ -5,20 +5,19 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-08-14
- Modified: 2026-08-16
+ Modified: 2026-12-01
  File: PythonTools/weather/indexes.py
  Version: 1.0.0
  Description: Weather Index Utilities
 """
 
-from math import exp, atan
-from typing import Optional, Dict, Any
+from math import atan, exp
+from typing import Any
 
-from typing import Optional
-
-from .types import WeatherIndexes
-from ..units.temperature import convert_temperature
 from ..units.speed import convert_speed
+from ..units.temperature import convert_temperature
+from .types import WeatherIndexes
+
 
 def compute_feels_like(temp_c, dewpoint_c, rh, wind_kph, is_day):
     """
@@ -75,7 +74,7 @@ def compute_feels_like(temp_c, dewpoint_c, rh, wind_kph, is_day):
     feels_like_c = temp_c
     feels_like_f = temp_f
     return feels_like_c, feels_like_f, "none"
-def compute_heat_index(temp_f: Optional[float], rh: Optional[float]) -> Optional[float]:
+def compute_heat_index(temp_f: float | None, rh: float | None) -> float | None:
     """
     NWS Heat Index formula (Steadman).
     Only valid for T >= 80°F and RH >= 40%.
@@ -101,7 +100,7 @@ def compute_heat_index(temp_f: Optional[float], rh: Optional[float]) -> Optional
     )
 
     return round(hi, 1)
-def compute_wind_chill(temp_f: Optional[float], wind_mph: Optional[float]) -> Optional[float]:
+def compute_wind_chill(temp_f: float | None, wind_mph: float | None) -> float | None:
     """
     NWS Wind Chill formula.
     Only valid for T <= 50°F and wind >= 3 mph.
@@ -120,7 +119,7 @@ def compute_wind_chill(temp_f: Optional[float], wind_mph: Optional[float]) -> Op
     )
 
     return round(wc, 1)
-def compute_humidex(temp_c: Optional[float], dewpoint_c: Optional[float]) -> Optional[float]:
+def compute_humidex(temp_c: float | None, dewpoint_c: float | None) -> float | None:
     """
     Canadian Humidex formula.
     """
@@ -131,7 +130,7 @@ def compute_humidex(temp_c: Optional[float], dewpoint_c: Optional[float]) -> Opt
     h = temp_c + 0.5555 * (e - 10)
 
     return round(h, 1)
-def compute_wet_bulb(temp_c: Optional[float], rh: Optional[float]) -> Optional[float]:
+def compute_wet_bulb(temp_c: float | None, rh: float | None) -> float | None:
     """
     Stull (2011) approximation for wet bulb temperature.
     Valid for typical atmospheric ranges.
@@ -151,12 +150,12 @@ def compute_wet_bulb(temp_c: Optional[float], rh: Optional[float]) -> Optional[f
 
     return round(tw, 1)
 def compute_all_indexes(
-    temp_f: Optional[float],
-    temp_c: Optional[float],
-    dewpoint_c: Optional[float],
-    rh: Optional[float],
-    wind_mph: Optional[float],
-    pressure_hpa: Optional[float],
+    temp_f: float | None,
+    temp_c: float | None,
+    dewpoint_c: float | None,
+    rh: float | None,
+    wind_mph: float | None,
+    pressure_hpa: float | None,
 ) -> WeatherIndexes:
     """
     Unified index computation for check_weather.
@@ -184,12 +183,12 @@ def compute_all_indexes(
         pressure_altitude=compute_pressure_altitude(pressure_hpa),
     )
 def compute_indexes_from_fields(
-    temp_c: Optional[float],
-    dewpoint_c: Optional[float],
-    rh: Optional[float],
-    wind_kph: Optional[float],
-    pressure_hpa: Optional[float],
-) -> Dict[str, Any]:
+    temp_c: float | None,
+    dewpoint_c: float | None,
+    rh: float | None,
+    wind_kph: float | None,
+    pressure_hpa: float | None,
+) -> dict[str, Any]:
     """
     Provider-agnostic helper that computes all indexes from normalized fields.
     Converts units as needed and returns a dict ready for JSON output.
@@ -209,23 +208,23 @@ def compute_indexes_from_fields(
     )
 
     return indexes.__dict__
-def compute_vapor_pressure(dewpoint_c: Optional[float]) -> Optional[float]:
+def compute_vapor_pressure(dewpoint_c: float | None) -> float | None:
     if dewpoint_c is None:
         return None
     return 6.11 * exp(5417.7530 * ((1 / 273.16) - (1 / (dewpoint_c + 273.15))))
-def compute_saturation_vapor_pressure(temp_c: Optional[float]) -> Optional[float]:
+def compute_saturation_vapor_pressure(temp_c: float | None) -> float | None:
     if temp_c is None:
         return None
     return 6.11 * exp(5417.7530 * ((1 / 273.16) - (1 / (temp_c + 273.15))))
-def compute_mixing_ratio(vp: Optional[float], pressure_hpa: Optional[float]) -> Optional[float]:
+def compute_mixing_ratio(vp: float | None, pressure_hpa: float | None) -> float | None:
     if vp is None or pressure_hpa is None:
         return None
     return 622 * vp / (pressure_hpa - vp)
-def compute_specific_humidity(mr: Optional[float], pressure_hpa: Optional[float]) -> Optional[float]:
+def compute_specific_humidity(mr: float | None, pressure_hpa: float | None) -> float | None:
     if mr is None or pressure_hpa is None:
         return None
     return mr / (1 + mr)
-def compute_air_density(temp_c: Optional[float], pressure_hpa: Optional[float], rh: Optional[float]) -> Optional[float]:
+def compute_air_density(temp_c: float | None, pressure_hpa: float | None, rh: float | None) -> float | None:
     if temp_c is None or pressure_hpa is None or rh is None:
         return None
 
@@ -244,7 +243,7 @@ def compute_air_density(temp_c: Optional[float], pressure_hpa: Optional[float], 
     Rv = 461.495
 
     return (pd / (Rd * temp_k)) + (vp / (Rv * temp_k))
-def compute_pressure_altitude(pressure_hpa: Optional[float]) -> Optional[float]:
+def compute_pressure_altitude(pressure_hpa: float | None) -> float | None:
     if pressure_hpa is None:
         return None
     return 145366.45 * (1 - (pressure_hpa / 1013.25) ** 0.190284)

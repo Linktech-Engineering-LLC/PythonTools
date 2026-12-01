@@ -5,13 +5,14 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-08-04
- Modified: 2026-08-04
+ Modified: 2026-12-01
  File: PythonTools/net/tcp.py
  Version: 1.0.0
  Description: Module description here
 """
 
 import socket
+
 
 def check_port(host, port, timeout):
     """
@@ -28,7 +29,7 @@ def check_port(host, port, timeout):
         with socket.create_connection((host, port), timeout):
             return "open"
 
-    except socket.timeout:
+    except TimeoutError:
         return "timeout"
 
     except ConnectionRefusedError:

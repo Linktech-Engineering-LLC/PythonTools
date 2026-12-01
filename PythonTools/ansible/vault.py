@@ -6,7 +6,7 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
  Created: 2026-04-16
- Modified: 2026-10-10
+ Modified: 2026-12-01
  File: PythonTools/ansible/vault_loader.py
  Version: 1.0.0
  Description: Generic deterministic Ansible Vault decryptor.
@@ -24,15 +24,15 @@
 """
 import os
 import subprocess
-import yaml
 from pathlib import Path
+
+import yaml
 
 VAULT_PASSWORD_FILE_ENV = "ANSIBLE_VAULT_PASSWORD_FILE"
 VAULT_PATH_ENV = "ANSIBLE_VAULT_PATH"
 
 class VaultError(Exception):
     """Raised when vault decryption or file access fails."""
-    pass
 class VaultPasswordError(Exception):
     pass
 class VaultPathError(Exception):

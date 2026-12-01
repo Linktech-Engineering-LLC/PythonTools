@@ -5,17 +5,17 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-07-07
- Modified: 2026-07-18
+ Modified: 2026-12-01
  File: PythonTools/finance/providers/alphavantage_provider.py
  Version: 1.0.0
  Description: Module description here
 """
 
+from ...market.alpha import fetch_alpha_stock
+from ...market.symbols import COMMODITY_MAP
 from .base import BaseProvider
 from .registry import ProviderRegistry
 
-from ...market.alpha import fetch_alpha_stock
-from ...market.symbols import COMMODITY_MAP
 
 @ProviderRegistry.register
 class AlphaVantageProvider(BaseProvider):

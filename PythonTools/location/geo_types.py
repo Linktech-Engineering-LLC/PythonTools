@@ -5,13 +5,14 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-08-03
- Modified: 2026-08-11
+ Modified: 2026-12-01
  File: PythonTools/location/geo_types.py
  Version: 1.0.0
  Description: Module description here
 """
 
 from dataclasses import dataclass
+
 
 @dataclass
 class GeoPoint:

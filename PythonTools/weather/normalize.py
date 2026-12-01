@@ -5,26 +5,32 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-08-09
- Modified: 2026-08-28
+ Modified: 2026-12-01
  File: PythonTools/weather/normalize.py
  Version: 1.0.0
  Description: Weather Normalization and Enrichment Utilities
 """
 
-from datetime import datetime, date
-from typing import Any, Dict
+from datetime import date, datetime
+from typing import Any
 
-from .codes import WEATHER_CODES
 from ..datetime import ensure_dt
-from .types import Precipitation
-from ..units import convert_temperature, convert_speed, convert_distance,convert_pressure
+from ..units import (
+    convert_distance,
+    convert_pressure,
+    convert_speed,
+    convert_temperature,
+)
 from ..utils.common import ceil1
+from .codes import WEATHER_CODES
+from .types import Precipitation
 
-def enrich(entry: Dict[str, Any],
+
+def enrich(entry: dict[str, Any],
            units: str,
-           meta: Dict[str, Any],
+           meta: dict[str, Any],
            logging_enabled: bool,
-           logger=None) -> Dict[str, Any]:
+           logger=None) -> dict[str, Any]:
 
     # --- 1. Unit conversion (provider-agnostic) ---
     out = convert_units_any(entry, units)
@@ -66,13 +72,13 @@ def enrich(entry: Dict[str, Any],
 
     return out
 def convert_units_mode_aware(
-    data: Dict[str, Any],
+    data: dict[str, Any],
     units: str,
     mode: str,
-    meta: Dict[str, Any],
+    meta: dict[str, Any],
     logging_enabled: bool,
     logger=None
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
 
     match mode:
         case "current":
@@ -102,7 +108,7 @@ def convert_units_mode_aware(
 
     out["units"] = units
     return out
-def convert_units_any(data: Dict[str, Any], units: str) -> Dict[str, Any]:
+def convert_units_any(data: dict[str, Any], units: str) -> dict[str, Any]:
     """
     Convert any weather dictionary (current, hourly, weekly) to include
     both metric and imperial fields.
@@ -546,7 +552,7 @@ def normalize_gridpoint_precip(grid: dict) -> dict:
         # each has "weather" and "intensity"
         wmo_code = None
         for w in wx:
-            if "weather" in w and w["weather"]:
+            if w.get("weather"):
                 wmo_code = w["weather"][0]  # first code
                 break
 

@@ -5,7 +5,7 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
  Created: 2026-04-13
- Modified: 2026-11-24
+ Modified: 2026-12-01
  File: PythonTools/utils/common.py
  Version: 1.0.0
  Description: Description of this module
@@ -14,15 +14,17 @@
         specific to RunUpdates, TimerDeck, BotScanner, or any other project.
 """
 
-import sys
-import os
-import math
-import re
 import json
-import yaml
+import math
+import os
+import re
+import sys
 import tomllib
 from pathlib import Path
-from typing import Dict, Any, Optional
+from typing import Any
+
+import yaml
+
 
 def json_output(data: Any, force_color=False) -> str:
     is_tty = sys.stdout.isatty()
@@ -37,8 +39,8 @@ def json_output(data: Any, force_color=False) -> str:
     if (force_color):
         try:
             from pygments import highlight
-            from pygments.lexers import JsonLexer
             from pygments.formatters import TerminalFormatter
+            from pygments.lexers import JsonLexer
             return highlight(text, JsonLexer(), TerminalFormatter())
         except ImportError:
             return text
@@ -81,7 +83,7 @@ def load_json(path: str | Path) -> dict:
 def resolve_path(path: str | Path) -> Path:
     """Expand ~ and return an absolute resolved Path."""
     return Path(path).expanduser().resolve()
-def normalize_path(p: Optional[str]) -> Optional[str]:
+def normalize_path(p: str | None) -> str | None:
     if not p:
         return None
     return str(Path(os.path.expandvars(os.path.expanduser(p))))
@@ -183,7 +185,7 @@ def coerce_bool(val: str) -> bool:
 def classify_exit_code(
     step: str,
     exit_code: int,
-    rules: Dict[str, Any],
+    rules: dict[str, Any],
     host_name: str | None = None,
 ) -> str:
     """

@@ -5,7 +5,7 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-08-03
- Modified: 2026-11-24
+ Modified: 2026-12-01
  File: PythonTools/location/providers.py
  Version: 1.0.0
  Description: Module description here
@@ -15,8 +15,8 @@ import json
 import urllib.request
 from typing import TypedDict
 
-from .geo_types import LocationInfo, GeoPoint
-from ..net.http import http_get_json
+from .geo_types import GeoPoint, LocationInfo
+
 
 class ProviderEndpoints(TypedDict):
     zip: str

@@ -5,13 +5,15 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-08-09
- Modified: 2026-11-24
+ Modified: 2026-12-01
  File: PythonTools/weather/codes.py
  Version: 1.0.0
  Description: Weather Code Mapping utilities
 """
 
 from typing import Any, TypedDict
+
+
 class WeatherCode(TypedDict):
     canonical: str
     contexts: list[str]

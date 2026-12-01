@@ -5,20 +5,21 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-07-07
- Modified: 2026-07-18
+ Modified: 2026-12-01
  File: PythonTools/finance/providers/yahoo_provider.py
  Version: 1.0.0
  Description: Module description here
 """
 
-from .base import BaseProvider
-from .registry import ProviderRegistry
-
 from PythonTools.market.yahoo import (
     fetch_yahoo_crypto,
     fetch_yahoo_stock,
 )
-from ...market.symbols import CRYPTO_MAP,COMMODITY_MAP,INDEX_MAP
+
+from ...market.symbols import COMMODITY_MAP, CRYPTO_MAP, INDEX_MAP
+from .base import BaseProvider
+from .registry import ProviderRegistry
+
 
 @ProviderRegistry.register
 class YahooProvider(BaseProvider):

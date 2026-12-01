@@ -5,8 +5,8 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-11-30
-Modified: 2026-11-30
- File: PythonTools/config/archive_entry.py
+ Modified: 2026-12-01
+ File: PythonTools/filesystems/archive_entry.py
  Version: 1.0.0
  Description: Module description here
 """

@@ -5,21 +5,22 @@ Package: PythonTools
 Author: Leon McClatchey
 Company: Linktech Engineering LLC
 Created: 2025-12-31
- Modified: 2026-08-04
+ Modified: 2026-12-01
 File: PythonTools/net/tools.py
 Description: Describe the purpose of this file
 """
 # System Libraries
-import os
 import errno
 import ipaddress
-import psutil
+import os
 import re
+import shlex
 import socket
 import subprocess
-import shlex
-from typing import Optional
 from types import SimpleNamespace
+
+import psutil
+
 # Project Libraries
 
 VIRTUAL_PREFIXES = (
@@ -201,7 +202,7 @@ def host_exists(hostname: str):
     try:
         socket.gethostbyname(hostname)
         return True
-    except socket.error:
+    except OSError:
         return False
 def is_alias(name):
     return ":" in name
@@ -279,7 +280,7 @@ def local_command(
     raise_on_error: bool = False,
     raw_output: bool = False, 
     logger=None,
-    input_text: Optional[str] = None
+    input_text: str | None = None
     ):
     try:
         if logger:
@@ -325,7 +326,7 @@ def pid_is_running(pid: int) -> bool:
         raise
     else:
         return True
-def run_with_error_handling(cmd: str, sudo_password: Optional[str], raise_on_error: bool = True, **kwargs):
+def run_with_error_handling(cmd: str, sudo_password: str | None, raise_on_error: bool = True, **kwargs):
     """
     Wrapper around sudo_run that always passes raise_on_error explicitly.
     Ensures audit-friendly error handling across all modules.
@@ -334,17 +335,17 @@ def run_with_error_handling(cmd: str, sudo_password: Optional[str], raise_on_err
 # Sudo Command Function
 def sudo_run(
     cmd: str | list[str],
-    sudo_password: Optional[str],
+    sudo_password: str | None,
     raise_on_error: bool = False,
     logger=None,
     *,
-    input_text: Optional[str] = None,
+    input_text: str | None = None,
 ):
     # Always define these so Pylance is satisfied
     raw_cmd: str = ""
     args: list[str] = []
     cmd_list: list[str] = []
-    result_obj: Optional[SimpleNamespace] = None
+    result_obj: SimpleNamespace | None = None
 
      # Normalize command into raw_cmd + args
     if isinstance(cmd, str):

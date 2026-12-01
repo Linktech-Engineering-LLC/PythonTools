@@ -5,16 +5,17 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-08-03
- Modified: 2026-08-11
+ Modified: 2026-12-01
  File: PythonTools/location/normalize.py
  Version: 1.0.0
  Description: Module description here
 """
-import unicodedata
 import re
+import unicodedata
 
-from .us_states import US_STATES, STATE_NAME_TO_CODE
 from .countries import COUNTRIES, COUNTRY_NAME_TO_CODE
+from .us_states import STATE_NAME_TO_CODE, US_STATES
+
 
 def normalize_state(value: str):
     if not value:

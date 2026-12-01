@@ -5,7 +5,7 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-08-20
- Modified: 2026-08-20
+ Modified: 2026-12-01
  File: PythonTools/datetime/moontimes.py
  Version: 1.0.0
  Description: Module description here
@@ -16,6 +16,7 @@ Created: 2026-08-20
 
 import math
 from datetime import datetime, timedelta
+
 from astral import LocationInfo
 
 # ------------------------------------------------------------
@@ -24,12 +25,12 @@ from astral import LocationInfo
 try:
     # Astral 3.x
     from astral.moon import (
-        moon_phase,
-        moon_illumination,
-        moonrise,
-        moonset,
         moon_altitude,
         moon_azimuth,
+        moon_illumination,
+        moon_phase,
+        moonrise,
+        moonset,
     )
     ASTRAL3 = True
 

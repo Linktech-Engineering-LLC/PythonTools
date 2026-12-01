@@ -5,14 +5,15 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-09-02
-Modified: 2026-09-02
+ Modified: 2026-12-01
  File: PythonTools/test/displays.py
  Version: 1.0.0
  Description: Module description here
 """
 import json
 
-from ..color import colorize, Color
+from ..color import Color, colorize
+
 
 def display_results(results, args):
     passed = sum(1 for r in results if r.passed)

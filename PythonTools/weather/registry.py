@@ -5,12 +5,14 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-08-09
- Modified: 2026-08-20
+ Modified: 2026-12-01
  File: PythonTools/weather/providers.py
  Version: 1.0.0
  Description: Module description here
 """
-from typing import Callable, TypedDict
+from collections.abc import Callable
+from typing import TypedDict
+
 
 class WeatherProvider(TypedDict, total=False):
     base: str

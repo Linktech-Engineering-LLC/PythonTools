@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
+import argparse
 import os
-import sys
 import shutil
 import subprocess
-import argparse
-from pathlib import Path
-from datetime import datetime
+import sys
 import tomllib  # Python 3.11+
+from datetime import datetime
+from pathlib import Path
+
 
 # ------------------------------------------------------------
 # Colors
@@ -204,7 +205,7 @@ def resolve_entry_point(project_path: Path, meta: dict, log_file: Path) -> Path:
 
     # 4) Nothing found
     log("ERROR: Could not locate entry point.", log_file)
-    log(f"Checked:", log_file)
+    log("Checked:", log_file)
     log(f" - {package_entry}", log_file)
     log(f" - {flat_entry}", log_file)
     log(f" - {single_file}", log_file)

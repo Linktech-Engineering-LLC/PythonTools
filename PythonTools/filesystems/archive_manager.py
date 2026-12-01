@@ -5,8 +5,8 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-11-30
-Modified: 2026-11-30
- File: PythonTools/config/archive_manager.py
+ Modified: 2026-12-01
+ File: PythonTools/filesystems/archive_manager.py
  Version: 1.0.0
  Description: Archive management services
 """
@@ -29,6 +29,7 @@ from .archive_exceptions import (
     ArchiveMetadataError,
     ArchiveNotFoundError,
     ArchiveRetentionError,
+    ArchiveUnchangedError,
 )
 
 
@@ -65,9 +66,33 @@ class ArchiveManager:
 
     def __init__(
         self,
-        logger=None,
-    ):
-        self.logger = logger
+        logctx: dict | None = None,
+    ) -> None:
+
+        self.logctx = logctx
+        self.logfactory = None
+
+        if logctx:
+            self.logfactory = logctx.get(
+                "factory"
+            )
+
+        if self.logfactory:
+            self.logger = (
+                self.logfactory.get_logger(
+                    "ARCHIVE"
+                )
+            )
+        else:
+            import logging
+
+            self.logger = logging.getLogger(
+                "ARCHIVE"
+            )
+
+            self.logger.addHandler(
+                logging.NullHandler()
+            )
     # ------------------------------------------------------------------
     # Logging
     # ------------------------------------------------------------------
@@ -156,7 +181,24 @@ class ArchiveManager:
                 "Missing backup setting: "
                 "compress"
             )
+        content = request["content"]
 
+        if not isinstance(
+            content,
+            list,
+        ):
+            raise ArchiveCreationError(
+                "'content' must be a list"
+            )
+
+        if not all(
+            isinstance(line, str)
+            for line in content
+        ):
+            raise ArchiveCreationError(
+                "'content' must contain strings only"
+            )
+    
     def _validate_metadata(
         self,
         metadata: dict,
@@ -215,6 +257,28 @@ class ArchiveManager:
         self._validate_metadata(
             document["metadata"]
         )
+    def _normalize_content(
+        self,
+        content: list[str],
+    ) -> list[str]:
+        """
+        Normalize content for comparison.
+
+        Line ending differences shall not cause
+        a new archive to be created.
+        """
+
+        return [
+            line.replace(
+                "\r\n",
+                "\n",
+            ).replace(
+                "\r",
+                "\n",
+            )
+            for line in content
+        ]
+            
     # ------------------------------------------------------------------
     # Filesystem Helpers
     # ------------------------------------------------------------------
@@ -361,6 +425,12 @@ class ArchiveManager:
                     )
                 )
 
+        except yaml.YAMLError as exc:
+
+            raise ArchiveLoadError(
+                f"Malformed YAML archive: {path}"
+            ) from exc
+
         except Exception as exc:
 
             raise ArchiveLoadError(
@@ -394,6 +464,43 @@ class ArchiveManager:
                 1,
             ),
         }
+    def _content_changed(
+        self,
+        archive_dir: Path,
+        content: list[str],
+    ) -> bool:
+        """
+        Return True when content differs from
+        the newest archive.
+
+        Returns True when no prior archive
+        exists.
+        """
+
+        history = self.get_history(
+            archive_root=archive_dir.parent,
+            key=archive_dir.name,
+        )
+
+        if not history:
+            return True
+
+        latest_content = (
+            self.load_archive(
+                history[0]
+            )
+        )
+
+        return (
+            self._normalize_content(
+                latest_content
+            )
+            !=
+            self._normalize_content(
+                content
+            )
+        )
+        
     # ------------------------------------------------------------------
     # Public API
     # ------------------------------------------------------------------
@@ -451,13 +558,26 @@ class ArchiveManager:
 
         timestamp = datetime.now()
 
-        archive_dir = (
-            self._build_archive_dir(
-                request["path"],
-                key,
-            )
+        archive_dir = self._build_archive_dir(
+            request["path"],
+            key,
         )
 
+        if not self._content_changed(
+            archive_dir=archive_dir,
+            content=request["content"],
+        ):
+            self._log(
+                "info",
+                f"Archive skipped for '{key}' "
+                "because content is unchanged"
+            )
+
+            raise ArchiveUnchangedError(
+                f"Archive skipped for '{key}' "
+                "because content is unchanged"
+            )
+    
         filename = (
             self._build_filename(
                 key=key,
@@ -556,20 +676,20 @@ class ArchiveManager:
 
             stat = path.stat()
 
-        entries.append(
-            ArchiveEntry(
-                subsystem=key,
-                filename=path.name,
-                path=path,
-                timestamp=datetime.fromtimestamp(
-                    stat.st_mtime
-                ),
-                size=stat.st_size,
-                compressed=path.name.endswith(
-                    ".gz"
-                ),
+            entries.append(
+                ArchiveEntry(
+                    subsystem=key,
+                    filename=path.name,
+                    path=path,
+                    timestamp=datetime.fromtimestamp(
+                        stat.st_mtime
+                    ),
+                    size=stat.st_size,
+                    compressed=path.name.endswith(
+                        ".gz"
+                    ),
+                )
             )
-        )
         entries.sort(
             key=lambda entry: entry.timestamp,
             reverse=True,
@@ -595,11 +715,11 @@ class ArchiveManager:
     def load_archive(
         self,
         entry: ArchiveEntry,
-    ) -> str:
+    ) -> list[str]:
         """
         Load archive content.
 
-        Returns the archived content section only.
+        Returns the archived content section.
         """
 
         if not entry.path.exists():
@@ -611,14 +731,34 @@ class ArchiveManager:
             entry.path
         )
 
+        content = document["content"]
+
+        if not isinstance(
+            content,
+            list,
+        ):
+            raise ArchiveLoadError(
+                f"Archive content is not a list: "
+                f"{entry.filename}"
+            )
+
+        if not all(
+            isinstance(line, str)
+            for line in content
+        ):
+            raise ArchiveLoadError(
+                f"Archive content contains "
+                f"non-string values: "
+                f"{entry.filename}"
+            )
+
         self._log(
             "info",
             f"Archive loaded: {entry.filename}"
         )
 
-        return str(
-            document["content"]
-        )
+        return content
+
     def load_metadata(
         self,
         entry: ArchiveEntry,
@@ -736,3 +876,46 @@ class ArchiveManager:
                 f"Retention cleanup failed: "
                 f"{archive_dir}"
             ) from exc
+    def should_archive(
+        self,
+        request: dict,
+    ) -> bool:
+        """
+        Return True when the request content
+        differs from the newest archive.
+        """
+
+        self._validate_request(
+            request
+        )
+
+        archive_dir = (
+            self._build_archive_dir(
+                request["path"],
+                request["key"],
+            )
+        )
+
+        return self._content_changed(
+            archive_dir=archive_dir,
+            content=request["content"],
+        )
+    def get_latest_archive(
+        self,
+        archive_root: str | Path,
+        key: str,
+    ) -> ArchiveEntry | None:
+        """
+        Return the newest archive entry.
+        """
+
+        history = self.get_history(
+            archive_root=archive_root,
+            key=key,
+        )
+
+        if not history:
+            return None
+
+        return history[0]
+    

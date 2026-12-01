@@ -5,26 +5,29 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-07-12
-Modified: 2026-07-12
+ Modified: 2026-12-01
  File: PythonTools/certs/status_helpers.py
  Version: 1.0.0
  Description: Status Helper Modules
 """
+
 from cryptography.x509.oid import ExtensionOID
-from typing import Optional
+
 from .models import TLS_ORDER
+
+
 # -----------------------------
 #  Status Dispatcher + Perfdata
 # -----------------------------
-def is_aead_cipher(cipher: Optional[str]) -> bool:
+def is_aead_cipher(cipher: str | None) -> bool:
     if not cipher:
         return False
     return cipher.startswith("TLS_") and ("GCM" in cipher or "CHACHA20" in cipher)
-def is_cbc_cipher(cipher: Optional[str]) -> bool:
+def is_cbc_cipher(cipher: str | None) -> bool:
     if not cipher:
         return False
     return "CBC" in cipher
-def is_rc4_cipher(cipher: Optional[str]) -> bool:
+def is_rc4_cipher(cipher: str | None) -> bool:
     if not cipher:
         return False
     return "RC4" in cipher

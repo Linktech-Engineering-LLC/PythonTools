@@ -5,17 +5,17 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-07-12
-Modified: 2026-07-12
+ Modified: 2026-12-01
  File: PythonTools/certs/classify_certs.py
  Version: 1.0.0
  Description: Certificate Classification Modules
 """
-from typing import Tuple, Optional
+
 
 # --------------------------------------
 #  Classification/Enforcement/Validation
 # --------------------------------------
-def classify_tls_version(tls_version: str) -> Tuple[str, str]:
+def classify_tls_version(tls_version: str) -> tuple[str, str]:
     """
     Returns (state, message) based on TLS version strength.
     """
@@ -26,7 +26,7 @@ def classify_tls_version(tls_version: str) -> Tuple[str, str]:
     if tls_version in ("tlsv1.1", "tlsv1"):
         return ("CRITICAL", f"Weak TLS version negotiated: {tls_version}")
     return ("UNKNOWN", f"Unknown or unsupported TLS version: {tls_version}")
-def classify_cipher(cipher: Optional[str]) -> Tuple[str, str]:
+def classify_cipher(cipher: str | None) -> tuple[str, str]:
     if cipher is None:
         return ("UNKNOWN", "No cipher negotiated")
 
@@ -46,7 +46,7 @@ def classify_cipher(cipher: Optional[str]) -> Tuple[str, str]:
 
     # Default fallback
     return ("WARNING", f"Unclassified cipher: {cipher}")
-def evaluate_tls(tls_version: str, cipher: Optional[str]):
+def evaluate_tls(tls_version: str, cipher: str | None):
     v_state, v_msg = classify_tls_version(tls_version)
     c_state, c_msg = classify_cipher(cipher)
 

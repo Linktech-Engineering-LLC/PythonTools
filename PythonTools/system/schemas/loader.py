@@ -5,15 +5,17 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-10-13
- Modified: 2026-10-13
+ Modified: 2026-12-01
  File: PythonTools/system/schemas/loader.py
  Version: 1.0.0
  Description: Module description here
 """
 
 import json
-from jsonschema import validate, ValidationError
 from pathlib import Path
+
+from jsonschema import ValidationError, validate
+
 
 def load_schema(project: str, schema_type: str):
     base = Path(__file__).parent / project.lower()

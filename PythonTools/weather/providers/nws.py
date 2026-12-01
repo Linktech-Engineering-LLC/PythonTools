@@ -5,41 +5,44 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-08-10
- Modified: 2026-08-28
+ Modified: 2026-12-01
  File: PythonTools/weather/providers/nws.py
  Version: 1.0.0
  Description: Weather Provider NWS functions
 """
 
-import requests
 from datetime import date, datetime
-from typing import Any, Dict
+from typing import Any
 
-from .builders import build_nws_url, build_nws_alerts_url
-from ..codes import nws_text_to_wmo, map_icon, map_context
+import requests
+
 from ...datetime import (
-    compute_sun_times, 
-    is_daylight, 
-    normalize_ts_local, 
+    compute_moon_times,
+    compute_sun_times,
+    is_daylight,
     moon_phase_info,
-    compute_moon_times
+    normalize_ts_local,
 )
-from ..registry import WEATHER_PROVIDERS
+from ...units import convert_distance, haversine
+from ...utils import ceil1
+from ..codes import map_context, map_icon, nws_text_to_wmo
 from ..indexes import (
-    convert_speed, 
-    convert_temperature, 
-    compute_feels_like, 
+    compute_feels_like,
     compute_indexes_from_fields,
+    convert_speed,
+    convert_temperature,
 )
 from ..normalize import (
-    normalize_index_fields, 
-    normalize_gusts_kph_mph,
-    infer_precip_type,
     infer_precip_components,
+    infer_precip_type,
+    normalize_gusts_kph_mph,
+    normalize_index_fields,
 )
-from .open_meteo import fetch_weekly_open_meteo, fetch_hourly_open_meteo
-from ...units import haversine, convert_distance
-from ...utils import ceil1
+from ..registry import WEATHER_PROVIDERS
+from .builders import build_nws_url
+from .open_meteo import fetch_hourly_open_meteo, fetch_weekly_open_meteo
+
+
 class NoStationError(Exception):
     pass
 
@@ -214,7 +217,7 @@ def fetch_hourly_nws(lat, lon, timeout, meta):
         normalized.append(result)
 
     return {"hours": normalized}, (obs_url or url)
-def fetch_current_nws(lat: float, lon: float, timeout: int, meta: Dict[str, Any]):
+def fetch_current_nws(lat: float, lon: float, timeout: int, meta: dict[str, Any]):
     headers = {"User-Agent": "NMS_Tools/1.0"}
 
     #
@@ -414,7 +417,7 @@ def fetch_current_nws(lat: float, lon: float, timeout: int, meta: Dict[str, Any]
         result["station_id"] = station_id
 
     return result, (obs_url or url_fc or om_url)
-def fetch_weekly_nws(lat: float, lon: float, timeout: int, meta: Dict[str, Any]):
+def fetch_weekly_nws(lat: float, lon: float, timeout: int, meta: dict[str, Any]):
     #
     # 1. Fetch NWS weekly forecast (temperature, wind, humidity, etc.)
     #
@@ -616,7 +619,7 @@ def fetch_weekly_nws(lat: float, lon: float, timeout: int, meta: Dict[str, Any])
         normalized.append(result)
 
     return {"days": normalized}, url
-def fetch_full_nws(lat: float, lon: float, timeout: int, meta: Dict[str, Any]):
+def fetch_full_nws(lat: float, lon: float, timeout: int, meta: dict[str, Any]):
     # 1. Fetch current
     current, current_url = fetch_current_nws(lat, lon, timeout, meta)
 
@@ -638,7 +641,7 @@ def fetch_full_nws(lat: float, lon: float, timeout: int, meta: Dict[str, Any]):
             "weekly": weekly_url
         }
     }
-def resolve_nws_meta(lat: float, lon: float) -> Dict[str, Any]:
+def resolve_nws_meta(lat: float, lon: float) -> dict[str, Any]:
     url = f"https://api.weather.gov/points/{lat},{lon}"
     headers = {"User-Agent": "NMS_Tools/1.0"}
 
@@ -652,7 +655,7 @@ def resolve_nws_meta(lat: float, lon: float) -> Dict[str, Any]:
         "gridX": props.get("gridX"),
         "gridY": props.get("gridY")
     }
-def normalize_nws_observation(obs: Dict[str, Any], lat: float, lon: float, meta: Dict[str, Any]):
+def normalize_nws_observation(obs: dict[str, Any], lat: float, lon: float, meta: dict[str, Any]):
     """
     Normalize NWS observations/latest into unified schema.
     Adds:
@@ -738,7 +741,7 @@ def normalize_nws_observation(obs: Dict[str, Any], lat: float, lon: float, meta:
     }
 
     return result
-def fetch_valid_nws_observation(lat: float, lon: float, timeout: int, meta: Dict[str, Any]):
+def fetch_valid_nws_observation(lat: float, lon: float, timeout: int, meta: dict[str, Any]):
     base = WEATHER_PROVIDERS["nws"]["base"]
     headers = {"User-Agent": "NMS_Tools/1.0"}
 
@@ -855,7 +858,7 @@ def fetch_valid_nws_observation(lat: float, lon: float, timeout: int, meta: Dict
         "returned invalid observations."
     )
     return None, None, None
-def is_valid_observation(obs: Dict[str, Any]) -> bool:
+def is_valid_observation(obs: dict[str, Any]) -> bool:
     """Return True if the observation is usable."""
 
     # Must have timestamp

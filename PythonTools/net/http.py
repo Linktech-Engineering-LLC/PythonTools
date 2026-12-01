@@ -5,7 +5,7 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-08-26
- Modified: 2026-08-26
+ Modified: 2026-12-01
  File: PythonTools/net/http.py
  Version: 1.0.0
  Description: Net HTTP Tools
@@ -13,6 +13,7 @@ Created: 2026-08-26
 
 import json
 import urllib.request
+
 
 def http_get_json(url: str, timeout: float = 5.0):
     """

@@ -5,15 +5,16 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-07-12
-Modified: 2026-07-12
+ Modified: 2026-12-01
  File: PythonTools/certs/validate_certs.py
  Version: 1.0.0
  Description: Certificate Validation Modules
 """
-from typing import List, Tuple
+
 from cryptography import x509
 
-def hostname_matches(host: str, cn: str, san: List[str]) -> bool:
+
+def hostname_matches(host: str, cn: str, san: list[str]) -> bool:
     host = host.lower()
 
     # SAN takes precedence
@@ -27,7 +28,7 @@ def hostname_matches(host: str, cn: str, san: List[str]) -> bool:
 
     # fallback to CN
     return cn.lower() == host
-def validate_chain(cert: x509.Certificate, chain: List[x509.Certificate]) -> Tuple[bool, List[str]]:
+def validate_chain(cert: x509.Certificate, chain: list[x509.Certificate]) -> tuple[bool, list[str]]:
     """
     Validates certificate chain structure.
     Returns (chain_ok, warnings).

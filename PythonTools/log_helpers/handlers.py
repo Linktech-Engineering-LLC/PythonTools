@@ -5,19 +5,19 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
  Created: 2026-04-14
- Modified: 2026-05-30
+ Modified: 2026-12-01
  File: PythonTools/logging/handlers.py
  Version: 1.0.0
  Description: Description of this module
 """
 
 # system imports
-import os
-import logging
-import time
-import tarfile
-import zipfile
 import glob
+import logging
+import os
+import tarfile
+import time
+import zipfile
 from logging.handlers import RotatingFileHandler
 
 

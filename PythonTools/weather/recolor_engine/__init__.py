@@ -5,28 +5,28 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-09-08
-Modified: 2026-09-08
+ Modified: 2026-12-01
  File: PythonTools/weather/recolor_engine/__init__.py
  Version: 1.0.0
  Description: Module description here
 """
 
 from .analyzer import (
-    parse_path,
+    analyze_svg,
     bbox_of_segments,
-    tiny_segment_count,
     classify_base_shape,
     classify_from_filename,
-    analyze_svg,
+    parse_path,
+    tiny_segment_count,
 )
 from .palette import (
-    SUN,
     CLOUD_RAIN,
     CLOUD_SNOW,
+    FOG,
     RAIN,
     SNOW,
+    SUN,
     THUNDER,
-    FOG,
     WIND,
 )
 from .recolor import (

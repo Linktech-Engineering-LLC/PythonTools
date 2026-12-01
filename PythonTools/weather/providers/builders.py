@@ -5,16 +5,18 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-08-10
- Modified: 2026-11-24
+ Modified: 2026-12-01
  File: PythonTools/weather/providers/builders.py
  Version: 1.0.0
  Description: Module description here
 """
 
-import requests
 from urllib.parse import urlencode
 
+import requests
+
 from ..registry import WEATHER_PROVIDERS
+
 
 def build_nws_url(lat: float, lon: float, mode: str) -> str:
     base = WEATHER_PROVIDERS["nws"]["base"]

@@ -5,7 +5,7 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-08-03
- Modified: 2026-08-26
+ Modified: 2026-12-01
  File: PythonTools/location/validate.py
  Version: 1.0.0
  Description: Module description here
@@ -13,6 +13,7 @@ Created: 2026-08-03
 import re
 
 from .normalize import US_STATES
+
 
 def validate_location_input(location: str, country: str = "US", lat=None, lon=None):
     """

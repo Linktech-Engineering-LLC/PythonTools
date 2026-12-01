@@ -5,25 +5,21 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-07-12
-Modified: 2026-07-12
+ Modified: 2026-12-01
  File: PythonTools/certs/fetch_certs.py
  Version: 1.0.0
  Description: Fetches and parses certificates
 """
-import ssl
 import socket
+import ssl
+from urllib import error, parse, request
 
 from cryptography import x509
 from cryptography.hazmat.backends import default_backend
-from cryptography.hazmat.primitives.asymmetric import rsa, ec, ed25519, ed448
-from cryptography.x509.oid import ExtensionOID, NameOID, AuthorityInformationAccessOID
-from cryptography.x509.ocsp import load_der_ocsp_response  # optional, see OCSP stub
-from cryptography.hazmat.primitives.asymmetric import rsa, ec, ed25519, ed448
-from datetime import datetime, timezone
-from pathlib import Path
-from typing import Tuple, Optional, List, Union, cast, Dict
-from typing_extensions import TypedDict
-from urllib import request, error, parse
+from cryptography.hazmat.primitives.asymmetric import ec, ed448, ed25519, rsa
+from cryptography.x509.oid import AuthorityInformationAccessOID, ExtensionOID, NameOID
+
+
 # -----------------------------
 #  Certificate Fetch/Parse
 # -----------------------------
@@ -86,11 +82,11 @@ def fetch_aia_certificate(url, timeout=5):
         with request.urlopen(req, timeout=timeout, context=ctx) as resp:
             return resp.read()
 
-    except error.HTTPError as e:
+    except error.HTTPError:
         # 404, 403, etc.
         return None
 
-    except error.URLError as e:
+    except error.URLError:
         # DNS failure, timeout, refused connection
         return None
 
@@ -153,7 +149,7 @@ def get_cn(cert_obj):
         return cert_obj.subject.get_attributes_for_oid(NameOID.COMMON_NAME)[0].value
     except Exception:
         return None
-def get_key_info(cert: x509.Certificate) -> Tuple[str, Optional[int], Optional[str]]:
+def get_key_info(cert: x509.Certificate) -> tuple[str, int | None, str | None]:
     """
     Returns (key_type, key_bits, curve) in a deterministic format.
     - RSA: ('rsa', bits, None)
@@ -295,7 +291,7 @@ def get_ocsp_urls(cert_obj):
         pass
 
     return urls
-def get_tls_info(ssock) -> Tuple[str, Optional[str]]:
+def get_tls_info(ssock) -> tuple[str, str | None]:
     """
     Returns (tls_version, cipher) in a normalized, deterministic format.
     - tls_version: 'tls1.3', 'tls1.2', etc.

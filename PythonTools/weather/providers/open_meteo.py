@@ -5,7 +5,7 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-08-10
- Modified: 2026-08-26
+ Modified: 2026-12-01
  File: PythonTools/weather/providers/open_meteo.py
  Version: 1.0.0
  Description: Module description here
@@ -13,16 +13,16 @@ Created: 2026-08-10
 
 import json
 import urllib.request
-from typing import Any, Dict
+from typing import Any
 
-from .builders import build_open_meteo_url
-from ..indexes import compute_indexes_from_fields
-from ..normalize import normalize_index_fields, normalize_gusts_kph_mph
-from ...datetime import parse_iso, moon_phase_info, compute_moon_times
-from ..registry import WEATHER_PROVIDERS
+from ...datetime import compute_moon_times, moon_phase_info, parse_iso
 from ...utils.common import ceil1
+from ..indexes import compute_indexes_from_fields
+from ..normalize import normalize_gusts_kph_mph, normalize_index_fields
+from .builders import build_open_meteo_url
 
-def fetch_hourly_open_meteo(lat: float, lon: float, timeout: int, meta: Dict[str, Any]):
+
+def fetch_hourly_open_meteo(lat: float, lon: float, timeout: int, meta: dict[str, Any]):
     url = build_open_meteo_url(lat, lon, "hourly")
 
     raw = json.loads(urllib.request.urlopen(url, timeout=timeout).read())
@@ -76,7 +76,7 @@ def fetch_hourly_open_meteo(lat: float, lon: float, timeout: int, meta: Dict[str
         result.append(entry)
 
     return {"hours": result}, url
-def fetch_current_open_meteo(lat: float, lon: float, timeout: int, meta: Dict[str, Any]):
+def fetch_current_open_meteo(lat: float, lon: float, timeout: int, meta: dict[str, Any]):
     url = build_open_meteo_url(lat, lon, "current")
 
     with urllib.request.urlopen(url, timeout=timeout) as resp:
@@ -138,7 +138,7 @@ def fetch_current_open_meteo(lat: float, lon: float, timeout: int, meta: Dict[st
     )
     result["index"] = normalize_index_fields(indexes)
     return result, url
-def fetch_weekly_open_meteo(lat: float, lon: float, timeout: int, meta: Dict[str, Any]):
+def fetch_weekly_open_meteo(lat: float, lon: float, timeout: int, meta: dict[str, Any]):
     url = build_open_meteo_url(lat, lon, "weekly")
 
     with urllib.request.urlopen(url, timeout=timeout) as resp:
@@ -205,7 +205,7 @@ def fetch_weekly_open_meteo(lat: float, lon: float, timeout: int, meta: Dict[str
         })
 
     return {"days": days}, url
-def fetch_full_open_meteo(lat: float, lon: float, timeout: int, meta: Dict[str, Any]):
+def fetch_full_open_meteo(lat: float, lon: float, timeout: int, meta: dict[str, Any]):
     # 1. Fetch current
     current, current_url = fetch_current_open_meteo(lat, lon, timeout, meta)
 

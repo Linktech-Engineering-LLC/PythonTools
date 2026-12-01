@@ -9,14 +9,14 @@ Behavior:
 - Supports --preview mode.
 """
 
+import argparse
 import os
 import sys
-import argparse
 from datetime import date, datetime
 from pathlib import Path
 
 # PythonTools logging
-from PythonTools.log_helpers.helpers import resolve_paths, initialize_universal_logging
+from PythonTools.log_helpers.helpers import initialize_universal_logging, resolve_paths
 
 # ------------------------------------------------------------
 # Enhanced Argparse (consistent with check_html.py)

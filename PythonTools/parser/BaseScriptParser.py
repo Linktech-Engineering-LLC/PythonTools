@@ -6,15 +6,16 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
  Created: 2026-05-25
-Modified: 2026-09-24
+ Modified: 2026-12-01
  File: PythonTools/parser/BaseScriptParser.py
  Version: 1.0.0
  Description: Description of this module
 """
 import os
 
-from PythonTools.parser.formatters import CustomFormatter
 from PythonTools.parser.errors import CheckArgumentParser
+from PythonTools.parser.formatters import CustomFormatter
+
 
 class BaseScriptParser:
     """
@@ -368,4 +369,3 @@ class BaseScriptParser:
         Base validation hook.
         Child classes extend this.
         """
-        pass

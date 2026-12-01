@@ -5,12 +5,12 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-08-08
- Modified: 2026-08-08
+ Modified: 2026-12-01
  File: PythonTools/units/distance.py
  Version: 1.0.0
  Description: Distance Conversion Utilities
 """
-from math import radians, sin, cos, sqrt, atan2
+from math import atan2, cos, radians, sin, sqrt
 
 # ============================================================
 # Distance / Length Conversion Utilities

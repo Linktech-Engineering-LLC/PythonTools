@@ -5,15 +5,17 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-08-03
- Modified: 2026-08-20
+ Modified: 2026-12-01
  File: PythonTools/datetime/format.py
  Version: 1.0.0
  Description: Module description here
 """
 
-from datetime import datetime, timezone
-from timezonefinder import TimezoneFinder   
+from datetime import UTC, datetime
 from zoneinfo import ZoneInfo
+
+from timezonefinder import TimezoneFinder
+
 
 def current_timestamp() -> str:
     return datetime.now().astimezone().strftime("%Y-%m-%dT%H:%M:%S %Z%z")
@@ -24,14 +26,14 @@ def ensure_dt(x):
     # Already a datetime → normalize timezone
     if isinstance(x, datetime):
         if x.tzinfo is None:
-            return x.replace(tzinfo=timezone.utc)
+            return x.replace(tzinfo=UTC)
         return x
 
     # Open‑Meteo → string
     if isinstance(x, str):
         dt = datetime.fromisoformat(x)
         if dt.tzinfo is None:
-            dt = dt.replace(tzinfo=timezone.utc)
+            dt = dt.replace(tzinfo=UTC)
         return dt
 
     raise TypeError(f"Unsupported datetime type: {type(x)}")
@@ -57,7 +59,7 @@ def is_civil_twilight(now, civil_dawn, civil_dusk):
 def is_dark(now, sunset, next_sunrise):
     return now >= sunset or now < next_sunrise
 def normalize_ts(ts: str) -> str:
-    return datetime.fromisoformat(ts.replace("Z", "+00:00")).astimezone(timezone.utc).isoformat()
+    return datetime.fromisoformat(ts.replace("Z", "+00:00")).astimezone(UTC).isoformat()
 def normalize_ts_local(ts: str, tzinfo):
     # OM timestamps may be "YYYY-MM-DDTHH:MM" (no offset)
     if len(ts) == 16:

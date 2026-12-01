@@ -5,7 +5,7 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-10-10
- Modified: 2026-10-10
+ Modified: 2026-12-01
  File: PythonTools/parsing/substitution.py
  Version: 1.0.0
  Description: Module description here
@@ -13,6 +13,7 @@ Created: 2026-10-10
 
 import os
 import re
+
 import yaml
 
 VAR_PATTERN = re.compile(r"\$\{([^}]+)\}")

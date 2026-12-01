@@ -5,7 +5,7 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-08-09
-Modified: 2026-09-23
+ Modified: 2026-12-01
  File: PythonTools/weather/alerts.py
  Version: 1.0.0
  Description: Weather Alerts Module
@@ -23,8 +23,8 @@ All functions are deterministic and freeze-safe.
 """
 
 import json
-import urllib.request
 import time
+import urllib.request
 
 from .providers.builders import build_nws_alerts_url
 

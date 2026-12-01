@@ -5,22 +5,26 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-08-08
- Modified: 2026-08-20
+ Modified: 2026-12-01
  File: PythonTools/datetime/suntimes.py
  Version: 1.0.0
  Description: Sunlight time management functions
 """
 
 import math
+
 from astral.sun import sun
+
 try:
-    from astral.sun import elevation, azimuth
+    from astral.sun import azimuth, elevation
     ASTRAL3 = True
 except ImportError:
     ASTRAL3 = False
 
-from astral import LocationInfo
 from datetime import datetime, timedelta
+
+from astral import LocationInfo
+
 
 def compute_golden_blue_hours(lat, lon, date_obj, tzinfo):
     loc = LocationInfo(latitude=lat, longitude=lon)

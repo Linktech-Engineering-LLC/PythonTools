@@ -5,7 +5,7 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-07-13
- Modified: 2026-07-13
+ Modified: 2026-12-01
  File: PythonTools/http/backend.py
  Version: 1.0.0
  Description: HTTP backend detection helpers
@@ -13,6 +13,7 @@ Created: 2026-07-13
 
 from .models import BACKEND_SIGNATURES
 from .parse import extract_port
+
 
 def detect_backend(capture):
     # If TLS failed, backend detection is impossible

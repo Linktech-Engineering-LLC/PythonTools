@@ -5,7 +5,7 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-08-11
- Modified: 2026-08-28
+ Modified: 2026-12-01
  File: PythonTools/location/resolve.py
  Version: 1.0.0
  Description: Module description here
@@ -16,10 +16,10 @@ Created: 2026-08-11
 import requests
 
 from ..location.providers import reverse_geocode
-from .normalize import normalize_city, normalize_country, normalize_state
+from .geo_types import GeoPoint, LocationInfo
+from .normalize import normalize_city, normalize_country
+from .providers import build_location_url
 from .us_states import US_STATES
-from .providers import ProviderError, build_location_url
-from .geo_types import LocationInfo, GeoPoint
 
 
 class LocationNotFoundError(Exception):

@@ -5,12 +5,11 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-08-03
- Modified: 2026-08-03
+ Modified: 2026-12-01
  File: PythonTools/location/us_states.py
  Version: 1.0.0
  Description: Module description here
 """
-from typing import Optional
 
 US_STATES = {
     "AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas",
@@ -30,7 +29,7 @@ US_STATES = {
 
 STATE_NAME_TO_CODE = {v.lower(): k for k, v in US_STATES.items()}
 
-def normalize_state(s: str) -> Optional[str]:
+def normalize_state(s: str) -> str | None:
     s = s.strip().lower()
     if s.upper() in US_STATES:
         return s.upper()

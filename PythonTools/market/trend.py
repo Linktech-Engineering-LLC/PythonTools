@@ -6,15 +6,16 @@ File: trend.py
 Author: Leon McClatchey
 Company: Linktech Engineering LLC
 Created: 2026-07-01
- Modified: 2026-08-29
+ Modified: 2026-12-01
 Required: Python 3.10+
 
 Description: Description of this module
 
 """
-import statistics
 import math
-from typing import Sequence
+import statistics
+from collections.abc import Sequence
+
 
 def analyze_trend(history: Sequence[float]) -> dict:
     # Sanitize history: remove NaN and non-numeric values

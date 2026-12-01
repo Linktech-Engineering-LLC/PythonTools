@@ -5,7 +5,7 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
  Created: 2026-06-17
-Modified: 2026-09-08
+ Modified: 2026-12-01
  File: PythonTools/nagios/runtime.py
  Version: 1.0.0
  Description: 
@@ -14,10 +14,9 @@ Modified: 2026-09-08
 """
 
 import platform
-from typing import Dict
 
 
-def get_runtime_info() -> Dict[str, str]:
+def get_runtime_info() -> dict[str, str]:
     """
     Returns a dictionary describing the runtime environment:
         - python_version: 3.11.3

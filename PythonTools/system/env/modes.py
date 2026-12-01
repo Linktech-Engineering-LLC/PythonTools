@@ -5,7 +5,7 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
  Created: 2026-06-30
- Modified: 2026-10-15
+ Modified: 2026-12-01
  File: PythonTools/system/env/modes.py
  Version: 1.1.0
  Description: Environment classification: OS family, flavor, user, dev/frozen.
@@ -14,13 +14,16 @@
 import sys
 
 from .osinfo import (
-    is_linux, is_macos, is_windows,
-    get_linux_flavor, get_macos_version,
-    get_unix_flavor, get_windows_flavor,
-    get_architecture
+    get_architecture,
+    get_linux_flavor,
+    get_macos_version,
+    get_unix_flavor,
+    get_windows_flavor,
+    is_linux,
+    is_macos,
+    is_windows,
 )
 from .userinfo import get_current_user
-
 
 # ---------------------------------------------------------------------------
 # Frozen / Dev mode detection

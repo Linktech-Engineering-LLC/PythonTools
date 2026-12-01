@@ -6,7 +6,7 @@ File: test_classifier.py
 Author: Leon McClatchey
 Company: Linktech Engineering LLC
 Created: 2026-05-04
-Modified: 2026-05-06
+ Modified: 2026-12-01
 Required: Python 3.8+
 Part of: NMS_Tools Monitoring Suite
 License: MIT (see LICENSE for details)
@@ -18,8 +18,8 @@ Description: Description of this module
 
 # recolor_engine/tests/test_classifier.py
 
-import os
 from check_weather.recolor_engine.classifier import classify_from_filename
+
 
 def test_classifier_basic():
     tests = {

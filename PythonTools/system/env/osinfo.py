@@ -5,7 +5,7 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
  Created: 2026-10-08
- Modified: 2026-10-13
+ Modified: 2026-12-01
  File: PythonTools/system/env/osinfo.py
  Version: 1.0.0
  Description: Low-level system introspection: OS family, flavor, architecture.
@@ -14,7 +14,6 @@
 import os
 import platform
 import sys
-
 
 # ---------------------------------------------------------------------------
 # Architecture

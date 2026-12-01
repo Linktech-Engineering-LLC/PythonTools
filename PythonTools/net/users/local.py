@@ -5,7 +5,7 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-09-25
-Modified: 2026-09-25
+ Modified: 2026-12-01
  File: PythonTools/net/users/local.py
  Version: 1.0.0
  Description: Module description here
@@ -13,6 +13,7 @@ Modified: 2026-09-25
 
 import getpass
 import pwd
+
 
 def get_valid_users():
     current_user = getpass.getuser()

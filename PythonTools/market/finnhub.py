@@ -5,7 +5,7 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
  Created: 2026-06-17
- Modified: 2026-07-18
+ Modified: 2026-12-01
  File: PythonTools/market/finnhub.py
  Version: 1.0.0
  Description:
@@ -17,8 +17,10 @@
 """
 # PythonTools/market/finnhub.py
 
-import requests
 import time
+
+import requests
+
 
 def fetch_finnhub_crypto(symbol: str,
                          api_key: str,

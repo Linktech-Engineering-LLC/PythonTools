@@ -5,15 +5,13 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-09-24
- Modified: 2026-10-07
+ Modified: 2026-12-01
  File: PythonTools/log_helpers/__init__.py
  Version: 1.0.0
  Description: Module description here
 """
 from .factory import LoggerFactory
-from .helpers import (
-    log_call
-)
+from .helpers import log_call
 
 __all__ = [
     "LoggerFactory",

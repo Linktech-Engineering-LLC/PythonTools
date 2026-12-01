@@ -6,13 +6,14 @@ File: distro.py
 Author: Leon McClatchey
 Company: Linktech Engineering LLC
 Created: 2026-06-30
- Modified: 2026-06-30
+ Modified: 2026-12-01
 Required: Python 3.8+
 
 Description: Description of this module
 
 """
 import re
+
 
 def detect_distro(lines, output):
     # openSUSE

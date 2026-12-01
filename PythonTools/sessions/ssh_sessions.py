@@ -6,14 +6,15 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
  Created: 2026-04-19
- Modified: 2026-04-19
+ Modified: 2026-12-01
  File: PythonTools/sessions/ssh_sessions.py
  Version: 1.0.0
  Description: Description of this module
 """
 
-import paramiko
 from types import SimpleNamespace
+
+import paramiko
 
 
 class SSHSession:

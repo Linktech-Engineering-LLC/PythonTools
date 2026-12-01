@@ -5,7 +5,7 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-07-13
- Modified: 2026-07-13
+ Modified: 2026-12-01
  File: PythonTools/http/enforce.py
  Version: 1.0.0
  Description: HTTP Enforcement helpers
@@ -14,9 +14,10 @@ Created: 2026-07-13
 from ..nagios.states import (
     CRITICAL,
     OK,
-    WARNING,
     UNKNOWN,
+    WARNING,
 )
+
 
 def enforce_status_rules(capture):
     """

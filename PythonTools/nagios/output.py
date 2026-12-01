@@ -5,19 +5,21 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
  Created: 2026-06-17
- Modified: 2026-07-16
+ Modified: 2026-12-01
  File: PythonTools/nagios/output.py
  Version: 1.0.0
  Description: Nagios output formatting helpers.
 """
 import os
+
 from .states import (
-    STATE_NAMES,
-    OK,
-    WARNING,
     CRITICAL,
+    OK,
+    STATE_NAMES,
     UNKNOWN,
+    WARNING,
 )
+
 
 def nagios_summary(state: int, message: str, extra: dict | None = None) -> str:
     """

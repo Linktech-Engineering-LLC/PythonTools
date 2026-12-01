@@ -6,7 +6,7 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
  Created: 2026-05-25
- Modified: 2026-05-25
+ Modified: 2026-12-01
  File: PythonTools/parser/formatters.py
  Version: 1.0.0
  Description: Description of this module
@@ -15,6 +15,7 @@
 
 
 import argparse
+
 
 class CustomFormatter(
     argparse.RawTextHelpFormatter,

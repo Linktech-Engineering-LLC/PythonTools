@@ -5,14 +5,15 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-10-07
- Modified: 2026-10-07
+ Modified: 2026-12-01
  File: PythonTools/gui/logger_mixin.py
  Version: 1.0.0
  Description: Module description here
 """
 
-import logging
 import inspect
+import logging
+
 
 class LoggerMixin:
     def _init_logger(self, logctx, subsystem_name, projectname):

@@ -5,7 +5,7 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-08-09
- Modified: 2026-08-16
+ Modified: 2026-12-01
  File: PythonTools/weather/types.py
  Version: 1.0.0
  Description: Weather defined types
@@ -14,7 +14,9 @@ Created: 2026-08-09
 # PythonTools/weather/indexes.py
 
 from __future__ import annotations
+
 from dataclasses import dataclass
+
 
 @dataclass(frozen=True)
 class WeatherIndexes:

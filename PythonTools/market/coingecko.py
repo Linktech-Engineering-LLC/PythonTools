@@ -5,7 +5,7 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
  Created: 2026-06-17
- Modified: 2026-07-18
+ Modified: 2026-12-01
  File: PythonTools/market/coingecko.py
  Version: 1.0.0
  Description:
@@ -18,8 +18,10 @@
 """
 
 import requests
+
 from .objects import QuoteResult
 from .symbols import CRYPTO_MAP
+
 
 def fetch_coingecko_crypto(symbol: str, key: str) -> QuoteResult:
     cg_id = CRYPTO_MAP.get(symbol.upper(),{}).get("coingecko")

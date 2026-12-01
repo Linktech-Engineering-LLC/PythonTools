@@ -5,16 +5,16 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-07-12
- Modified: 2026-11-24
+ Modified: 2026-12-01
  File: PythonTools/certs/enforce_certs.py
  Version: 1.0.0
  Description: Certificate Enforcement Modules
 """
-from typing import Dict, List, cast, Any
-
+from typing import Any, cast
 
 from .models import EnforcementResults
 from .status_helpers import tls_version_rank
+
 
 def empty_enforcement_results() -> EnforcementResults:
     return {
@@ -172,7 +172,7 @@ def run_monitoring_checks(args: Any, meta: dict[str, Any]) -> EnforcementResults
 def merge_enforcement(
     policy: EnforcementResults,
     monitoring: EnforcementResults
-) -> Dict[str, List[str]]:
+) -> dict[str, list[str]]:
     """
     Merge policy enforcement results and monitoring enforcement results
     into a unified enforcement block.
@@ -186,7 +186,7 @@ def merge_enforcement(
         }
     """
 
-    enf: Dict[str, List[str]] = {
+    enf: dict[str, list[str]] = {
         "applied": [],
         "passed": [],
         "failed": [],
@@ -200,7 +200,7 @@ def merge_enforcement(
 
         # Special case: errors list
         if rule == "errors":
-            enf["errors"].extend(cast(List[str], outcome))
+            enf["errors"].extend(cast(list[str], outcome))
             continue
 
         # Skip rules that were not applied
@@ -226,7 +226,7 @@ def merge_enforcement(
 
         # Special case: errors list
         if rule == "errors":
-            enf["errors"].extend(cast(List[str], outcome))
+            enf["errors"].extend(cast(list[str], outcome))
             continue
 
         if outcome is None:
@@ -310,7 +310,7 @@ def build_enforcement_dict(args: Any, results: EnforcementResults) -> dict[str, 
             failed.append(f"{rule}={value}" if value not in (True, False) else rule)
 
     # Collect enforcement errors
-    if "errors" in results and results["errors"]:
+    if results.get("errors"):
         errors.extend(results["errors"])
 
     return {

@@ -5,18 +5,16 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-07-07
- Modified: 2026-07-18
+ Modified: 2026-12-01
  File: PythonTools/finance/providers/coingecko_provider.py
  Version: 1.0.0
  Description: Module description here
 """
 
 
+from ...market.coingecko import fetch_coingecko_crypto
 from .base import BaseProvider
 from .registry import ProviderRegistry
-
-from ...market.coingecko import fetch_coingecko_crypto
-from ...market.symbols import normalize_crypto
 
 
 @ProviderRegistry.register

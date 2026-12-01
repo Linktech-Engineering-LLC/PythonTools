@@ -5,15 +5,13 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-10-13
- Modified: 2026-10-13
+ Modified: 2026-12-01
  File: PythonTools/system/schemas/__init__.py
  Version: 1.0.0
  Description: Module description here
 """
 
-from .loader import (
-    load_schema, validate_config
-)
+from .loader import load_schema, validate_config
 
 __all__ = [
     "load_schema", "validate_config"

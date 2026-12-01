@@ -5,24 +5,28 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-07-16
- Modified: 2026-10-20
+ Modified: 2026-12-01
  File: PythonTools/net/collectors.py
  Version: 1.0.0
  Description: Module description here
 """
 import os
-import psutil
 import socket
+
+import psutil
 from pysnmp.hlapi.asyncio import (
-    next_cmd,
-    SnmpEngine,
     CommunityData,
-    UdpTransportTarget,
     ContextData,
+    ObjectIdentity,
     ObjectType,
-    ObjectIdentity
+    SnmpEngine,
+    UdpTransportTarget,
+    next_cmd,
 )
+
 from .tools import decode_mac
+
+
 # -----------------------------
 # Local Interface Information
 # -----------------------------

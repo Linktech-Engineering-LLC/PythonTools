@@ -6,7 +6,7 @@ File: parsers.py
 Author: Leon McClatchey
 Company: Linktech Engineering LLC
 Created: 2026-06-30
- Modified: 2026-06-30
+ Modified: 2026-12-01
 Required: Python 3.8+
 
 Description: 
@@ -25,8 +25,7 @@ Description:
 """
 
 import re
-from typing import Dict, List, Any, Optional
-
+from typing import Any
 
 # ======================================================================
 # 1. Regex-based parsing engine (existing Parser class)
@@ -38,7 +37,7 @@ class Parser:
     Used for check/update/clean summaries across all distros.
     """
 
-    PARSING_RULES: Dict[str, Dict[str, str]] = {
+    PARSING_RULES: dict[str, dict[str, str]] = {
 
         # Debian-family
         "debian.check": {
@@ -62,8 +61,8 @@ class Parser:
     }
 
     @staticmethod
-    def parse_output(output: str, rules: Dict[str, str]) -> Dict[str, Any]:
-        result: Dict[str, List[str]] = {}
+    def parse_output(output: str, rules: dict[str, str]) -> dict[str, Any]:
+        result: dict[str, list[str]] = {}
         if not output or not rules:
             return result
 
@@ -75,7 +74,7 @@ class Parser:
         return result
 
     @classmethod
-    def parse(cls, distro: str, step: str, output: str) -> Optional[Dict[str, Any]]:
+    def parse(cls, distro: str, step: str, output: str) -> dict[str, Any] | None:
         key = f"{distro}.{step}"
         rules = cls.PARSING_RULES.get(key)
         if not rules:
@@ -89,7 +88,7 @@ class Parser:
 # 2. Distro autodetection
 # ======================================================================
 
-def detect_distro(lines: List[str], output: str) -> Optional[str]:
+def detect_distro(lines: list[str], output: str) -> str | None:
     """
     Autodetect distro based on update/check/list output.
     """
@@ -145,7 +144,7 @@ def detect_distro(lines: List[str], output: str) -> Optional[str]:
 # 3. Distro-specific parsing helpers
 # ======================================================================
 
-def parse_opensuse(lines: List[str], output: str) -> bool:
+def parse_opensuse(lines: list[str], output: str) -> bool:
     for line in lines:
         lower = line.lower()
 
@@ -174,7 +173,7 @@ def parse_opensuse(lines: List[str], output: str) -> bool:
     return False
 
 
-def parse_debian(lines: List[str]) -> bool:
+def parse_debian(lines: list[str]) -> bool:
     for line in lines:
         if line.startswith("Inst "):
             return True
@@ -183,7 +182,7 @@ def parse_debian(lines: List[str]) -> bool:
     return False
 
 
-def parse_redhat(lines: List[str]) -> bool:
+def parse_redhat(lines: list[str]) -> bool:
     for line in lines:
         lower = line.lower()
         if "updates available" in lower:
@@ -197,11 +196,11 @@ def parse_redhat(lines: List[str]) -> bool:
     return False
 
 
-def parse_arch(lines: List[str]) -> bool:
+def parse_arch(lines: list[str]) -> bool:
     return any("->" in line for line in lines)
 
 
-def parse_alpine(lines: List[str]) -> bool:
+def parse_alpine(lines: list[str]) -> bool:
     return any("Upgrading" in line and "to" in line for line in lines)
 
 
@@ -213,7 +212,7 @@ def parse_snap(output: str) -> bool:
     return "will be updated" in output
 
 
-def parse_fallback(lines: List[str]) -> bool:
+def parse_fallback(lines: list[str]) -> bool:
     for line in lines:
         tokens = line.split()
         if any(token.isdigit() for token in tokens):
@@ -227,7 +226,7 @@ def parse_fallback(lines: List[str]) -> bool:
 # 4. Unified check/list parsing API
 # ======================================================================
 
-def parse_check_output(output: str, distro: Optional[str]) -> bool:
+def parse_check_output(output: str, distro: str | None) -> bool:
     """
     Unified entry point used by RunUpdates and other tools.
     Determines whether updates exist based on merged check/list output.

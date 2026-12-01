@@ -6,7 +6,7 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
  Created: 2026-05-21
- Modified: 2026-10-10
+ Modified: 2026-12-01
  File: PythonTools/ansible/loader.py
  Version: 1.0.0
  Description: 
@@ -20,10 +20,10 @@
 """
 from __future__ import annotations
 
-import yaml
 from pathlib import Path
 
-from .helpers import load_yaml, InventoryError
+from .helpers import InventoryError, load_yaml
+
 
 class SchemaError(Exception):
     pass

@@ -5,7 +5,7 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-10-07
- Modified: 2026-10-07
+ Modified: 2026-12-01
  File: PythonTools/gui/qt_logger_mixin.py
  Version: 1.0.0
  Description: Module description here
@@ -14,9 +14,8 @@ Created: 2026-10-07
 
 import inspect
 
-from PySide6.QtCore import Signal
-
 from .logger_mixin import LoggerMixin
+
 
 class QtLoggerMixin(LoggerMixin):
     def _wrap_methods_for_logging(self):

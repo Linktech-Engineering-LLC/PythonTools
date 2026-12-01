@@ -5,16 +5,16 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
  Created: 2026-10-08
- Modified: 2026-10-15
+ Modified: 2026-12-01
  File: PythonTools/system/env/userinfo.py
  Version: 1.0.0
  Description: User identity introspection for the current OS user.
 """
 
-import os
 import ctypes
-import pwd
 import getpass
+import os
+import pwd
 
 
 def get_current_user():

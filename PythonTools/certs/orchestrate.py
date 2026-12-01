@@ -5,7 +5,7 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-07-12
-Modified: 2026-07-12
+ Modified: 2026-12-01
  File: PythonTools/certs/orchestrate.py
  Version: 1.0.0
  Description: Cert Orchestration Modules
@@ -13,43 +13,43 @@ Modified: 2026-07-12
 import ipaddress
 import socket
 import ssl
-from datetime import datetime, timezone
+from datetime import UTC, datetime
+
 from cryptography import x509
 from cryptography.hazmat.backends import default_backend
 
-from .fetch_certs import (
-    check_ocsp_reachability,
-    fetch_aia_certificate,
-    get_subject_cn,
-    get_issuer_cn,
-    get_san_list,
-    get_key_info,
-    get_ocsp_urls,
-    get_signature_algorithm,
-    is_wildcard_cert,
-    parse_intermediate_cert,
-)
 from .classify_certs import (
     classify_chain_completeness,
+    classify_cipher,
     classify_key_strength,
     classify_signature_algorithm,
     classify_tls_version,
-    classify_cipher,
     evaluate_tls,
     populate_errors,
-    populate_warnings
+    populate_warnings,
+)
+from .fetch_certs import (
+    check_ocsp_reachability,
+    fetch_aia_certificate,
+    get_issuer_cn,
+    get_key_info,
+    get_ocsp_urls,
+    get_san_list,
+    get_signature_algorithm,
+    get_subject_cn,
+    is_wildcard_cert,
+    parse_intermediate_cert,
 )
 from .status_helpers import (
     get_aia_issuer_urls,
     is_aead_cipher,
     is_cbc_cipher,
     is_rc4_cipher,
-    is_self_signed
+    is_self_signed,
 )
-from .validate_certs import (
-    hostname_matches,
-    validate_chain
-)
+from .validate_certs import hostname_matches, validate_chain
+
+
 # -----------------------------
 # Host Validation & Meta Builders
 # -----------------------------
@@ -140,8 +140,8 @@ def build_certificate_meta(cert, chain, args):
     not_after = cert.not_valid_after_utc
     # Ensure not_after is timezone-aware
     if not_after.tzinfo is None:
-        not_after = not_after.replace(tzinfo=timezone.utc)
-    expiration_days = (not_after - datetime.now(timezone.utc)).days    
+        not_after = not_after.replace(tzinfo=UTC)
+    expiration_days = (not_after - datetime.now(UTC)).days    
     expiration_date = not_after.strftime("%Y-%m-%d")
 
     # ------------------------------------------------------------
@@ -347,7 +347,7 @@ def fetch_tls_session_info(hostname: str, port: int, timeout: int, insecure: boo
     except ssl.SSLError as e:
         return ("CRITICAL", "unknown", None, f"TLS handshake failed: {e}")
 
-    except socket.timeout:
+    except TimeoutError:
         return ("CRITICAL", "unknown", None, "TCP timeout during handshake")
 
     except ConnectionRefusedError:

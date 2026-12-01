@@ -6,14 +6,13 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
  Created: 2026-06-06
- Modified: 2026-06-06
+ Modified: 2026-12-01
  File: PythonTools/net/pidguard.py
  Version: 1.0.0
  Description: Description of this module
 """
-import os
-import errno
 import atexit
+import os
 from pathlib import Path
 
 from .tools import pid_is_running

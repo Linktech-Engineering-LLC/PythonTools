@@ -5,15 +5,15 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-07-13
- Modified: 2026-07-13
+ Modified: 2026-12-01
  File: PythonTools/http/parse.py
  Version: 1.0.0
  Description: HTTP Parsing helpers
 """
-from typing import Optional
 from urllib.parse import urlparse
 
 from .models import HttpFetchError
+
 
 def extract_port(final_url: str) -> int:
     parsed = urlparse(final_url)
@@ -25,7 +25,7 @@ def extract_port(final_url: str) -> int:
     # Otherwise infer from scheme
     return 443 if parsed.scheme == "https" else 80
 
-def parse_url_or_fail(url: str, original_url: Optional[str]):
+def parse_url_or_fail(url: str, original_url: str | None):
     """
     Parses a URL and returns a validated, deterministic structure.
 

@@ -6,7 +6,7 @@ File: test_integration.py
 Author: Leon McClatchey
 Company: Linktech Engineering LLC
 Created: 2026-05-04
-Modified: 2026-05-06
+ Modified: 2026-12-01
 Required: Python 3.8+
 Part of: NMS_Tools Monitoring Suite
 License: MIT (see LICENSE for details)
@@ -17,9 +17,11 @@ Description: Description of this module
 
 
 import xml.etree.ElementTree as ET
+
 from check_weather.recolor_engine.analyzer import analyze_svg
 from check_weather.recolor_engine.classifier import classify_from_filename
 from check_weather.recolor_engine.recolor import recolor
+
 from .fixtures import load
 
 

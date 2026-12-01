@@ -5,12 +5,13 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-09-24
-Modified: 2026-09-24
+ Modified: 2026-12-01
  File: PythonTools/security/guards.py
  Version: 1.0.0
  Description: Module description here
 """
 import os
+
 
 def assert_not_root():
     if os.geteuid() == 0:

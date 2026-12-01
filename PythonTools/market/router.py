@@ -5,7 +5,7 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
  Created: 2026-06-17
- Modified: 2026-08-29
+ Modified: 2026-12-01
  File: PythonTools/market/router.py
  Version: 1.0.0
  Description:
@@ -19,7 +19,6 @@ import math
 
 from ..finance.providers.registry import ProviderRegistry
 from . import QuoteResult
-from .symbols import normalize_commodity, normalize_forex
 
 ALIASES = {
     "XAU": "GOLD",

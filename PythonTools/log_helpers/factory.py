@@ -5,16 +5,17 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
  Created: 2026-04-14
- Modified: 2026-10-06
+ Modified: 2026-12-01
  File: PythonTools/logging/factory.py
  Version: 1.1.0
  Description: Project-aware logging factory with rotation, archiving, and color support.
 """
 
+import logging
 import os
 import sys
-import logging
 from pathlib import Path
+
 from .handlers import ArchiveRotatingFileHandler
 from .logger import Logger
 

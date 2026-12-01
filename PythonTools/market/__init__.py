@@ -5,7 +5,7 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-07-14
- Modified: 2026-08-29
+ Modified: 2026-12-01
  File: PythonTools/market/__init__.py
  Version: 1.0.0
  Description: Package Library for the market module
@@ -17,16 +17,16 @@ from PythonTools import __version__
 from .alpha import ALPHA_URL, fetch_alpha_history, fetch_alpha_stock
 from .coingecko import fetch_coingecko_crypto
 from .finnhub import fetch_finnhub_crypto
-from .objects import TrendResult, QuoteResult, clean_number
-from .router import ALIASES, detect_type, extract_history, MarketObjectEngine
+from .objects import QuoteResult, TrendResult, clean_number
+from .router import ALIASES, MarketObjectEngine, detect_type, extract_history
 from .symbols import (
-    COMMODITY_MAP, 
+    COMMODITY_MAP,
     CRYPTO_MAP,
     INDEX_MAP,
 )
 from .trend import (
-    analyze_trend, 
-    compute_multi_window_trend, 
+    analyze_trend,
+    compute_multi_window_trend,
     compute_trend_and_slope,
     compute_trend_strength,
     compute_volatility,

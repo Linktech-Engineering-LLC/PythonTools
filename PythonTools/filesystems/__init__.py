@@ -5,13 +5,11 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
  Created: 2026-11-30
- Modified: 2026-11-30
- File: PythonTools/config/__init__.py
+ Modified: 2026-12-01
+ File: PythonTools/filesystems/__init__.py
  Version: 1.0.0
  Description: Module description here
 """
-
-from archive_manager import ArchiveManager
 
 from .archive_entry import ArchiveEntry
 from .archive_exceptions import (
@@ -22,7 +20,9 @@ from .archive_exceptions import (
     ArchiveMetadataError,
     ArchiveNotFoundError,
     ArchiveRetentionError,
+    ArchiveUnchangedError,
 )
+from .archive_manager import ArchiveManager
 
 __all__ = [
     "ArchiveConfigurationError",
@@ -33,5 +33,6 @@ __all__ = [
     "ArchiveManager",
     "ArchiveMetadataError",
     "ArchiveNotFoundError",
-    "ArchiveRetentionError"
+    "ArchiveRetentionError",
+    "ArchiveUnchangedError"
 ]

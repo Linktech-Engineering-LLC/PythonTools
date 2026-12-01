@@ -6,7 +6,7 @@ File: test_analyzer.py
 Author: Leon McClatchey
 Company: Linktech Engineering LLC
 Created: 2026-05-04
-Modified: 2026-05-06
+ Modified: 2026-12-01
 Required: Python 3.8+
 Part of: NMS_Tools Monitoring Suite
 License: MIT (see LICENSE for details)
@@ -19,7 +19,9 @@ Description: Description of this module
 # recolor_engine/tests/test_analyzer.py
 
 import os
+
 from check_weather.recolor_engine.analyzer import analyze_svg
+
 from .test_recolor import load
 
 FIXTURES = os.path.join(os.path.dirname(__file__), "fixtures")

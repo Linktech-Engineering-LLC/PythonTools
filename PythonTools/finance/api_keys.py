@@ -5,7 +5,7 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
  Created: 2026-06-17
- Modified: 2026-06-17
+ Modified: 2026-12-01
  File: PythonTools/finance/api_keys.py
  Version: 1.0.0
  Description: 
@@ -18,14 +18,14 @@
 
 import os
 from pathlib import Path
-from typing import Optional
+
 
 class ApiKeyError(Exception):
     pass
 def resolve_api_key(provider: str,
                     cli_keys: dict,
-                    vault: Optional[dict],
-                    config: Optional[dict]) -> Optional[str]:
+                    vault: dict | None,
+                    config: dict | None) -> str | None:
 
     # 1. Vault (optional)
     if vault:
@@ -48,7 +48,7 @@ def resolve_api_key(provider: str,
             pass
 
     # 3. CLI override
-    if provider in cli_keys and cli_keys[provider]:
+    if cli_keys.get(provider):
         return cli_keys[provider]
 
     # 4. Environment variable
@@ -59,7 +59,7 @@ def resolve_api_key(provider: str,
 
     # 5. Fail cleanly
     return None
-def resolve_apikey_file(apikey_file: Optional[str], script_name: str) -> Optional[str]:
+def resolve_apikey_file(apikey_file: str | None, script_name: str) -> str | None:
     if not apikey_file:
         return None
 

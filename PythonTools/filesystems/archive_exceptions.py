@@ -5,8 +5,8 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-11-30
-Modified: 2026-11-30
- File: PythonTools/config/archive_exceptions.py
+ Modified: 2026-12-01
+ File: PythonTools/filesystems/archive_exceptions.py
  Version: 1.0.0
  Description: Module description here
 """
@@ -22,6 +22,10 @@ class ArchiveConfigurationError(ArchiveError):
 class ArchiveCreationError(ArchiveError):
     pass
 
+class ArchiveUnchangedError(
+    ArchiveCreationError
+):
+    """Archive skipped because content is unchanged."""
 
 class ArchiveNotFoundError(ArchiveError):
     pass

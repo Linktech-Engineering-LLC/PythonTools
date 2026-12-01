@@ -5,13 +5,14 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-07-13
- Modified: 2026-07-14
+ Modified: 2026-12-01
  File: PythonTools/nagios/result.py
  Version: 1.0.0
  Description: Helpers that determines Nagios results
 """
 
 from .output import nagios_priority
+
 
 def build_result_object(capture, backend_info, checks, failures):
     # Determine final Nagios status

@@ -5,7 +5,7 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
  Created: 2026-06-17
- Modified: 2026-11-24
+ Modified: 2026-12-01
  File: PythonTools/market/objects.py
  Version: 1.0.0
  Description:
@@ -18,28 +18,28 @@
 
 """
 import math
-
-from dataclasses import dataclass, field
-from typing import Optional, Dict, Any
+from dataclasses import dataclass
+from typing import Any
 
 from .trend import (
-    compute_trend_and_slope, 
-    compute_volatility, 
-    compute_trend_strength,
-    detect_reversal,
     compute_multi_window_trend,
+    compute_trend_and_slope,
+    compute_trend_strength,
+    compute_volatility,
+    detect_reversal,
+    ema,
     sma,
-    ema
 )
+
 
 @dataclass
 class TrendResult:
-    trend: Optional[str] = None          # "up", "down", "flat", "unknown"
-    slope: Optional[float] = None        # numeric slope
-    volatility: Optional[float] = None   # std dev
-    strength: Optional[float] = None     # slope / volatility
-    reversal: Optional[bool] = None      # True/False
-    windows: Optional[Dict[str, Any]] = None  # short/medium/long window trends
+    trend: str | None = None          # "up", "down", "flat", "unknown"
+    slope: float | None = None        # numeric slope
+    volatility: float | None = None   # std dev
+    strength: float | None = None     # slope / volatility
+    reversal: bool | None = None      # True/False
+    windows: dict[str, Any] | None = None  # short/medium/long window trends
 
     def to_json(self) -> dict[str, Any]:
         """Return only fields that are not None."""

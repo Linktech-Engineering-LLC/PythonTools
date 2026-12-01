@@ -5,13 +5,14 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
  Created: 2026-06-17
- Modified: 2026-11-25
+ Modified: 2026-12-01
  File: PythonTools/nagios/mode.py
  Version: 1.0.0
  Description: Flag engine and mode detection for Nagios-compatible tools.
 """
 
 from enum import IntEnum, auto
+
 
 class FlagNames(IntEnum):
     VERBOSE = auto()

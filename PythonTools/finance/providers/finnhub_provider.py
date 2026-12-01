@@ -5,17 +5,21 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-07-07
- Modified: 2026-07-18
+ Modified: 2026-12-01
  File: PythonTools/finance/providers/finnhub_provider.py
  Version: 1.0.0
  Description: Module description here
 """
+from ...market.finnhub import (
+    fetch_finnhub_commodity,
+    fetch_finnhub_crypto,
+    fetch_finnhub_stock,
+)
+from ...market.objects import QuoteResult
+from ...market.symbols import COMMODITY_MAP, CRYPTO_MAP
 from .base import BaseProvider
 from .registry import ProviderRegistry
 
-from ...market.finnhub import fetch_finnhub_crypto, fetch_finnhub_commodity, fetch_finnhub_stock
-from ...market.objects import QuoteResult
-from ...market.symbols import CRYPTO_MAP, COMMODITY_MAP
 
 @ProviderRegistry.register
 class FinnhubProvider(BaseProvider):
