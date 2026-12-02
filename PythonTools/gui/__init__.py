@@ -12,7 +12,6 @@ Created: 2026-10-07
 """
 
 from .logger_mixin import LoggerMixin
-from .monitors import center_on_active_monitor
 from .qt_logger_mixin import QtLoggerMixin
 
 __all__ = [
