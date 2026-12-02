@@ -18,5 +18,4 @@ from .qt_logger_mixin import QtLoggerMixin
 __all__ = [
     "LoggerMixin",
     "QtLoggerMixin",
-    "center_on_active_monitor"
 ]
