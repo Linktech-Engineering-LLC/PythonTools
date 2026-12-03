@@ -13,8 +13,10 @@ Created: 2026-10-07
 
 from .logger_mixin import LoggerMixin
 from .qt_logger_mixin import QtLoggerMixin
+from .monitors import center_on_active_monitor
 
 __all__ = [
     "LoggerMixin",
     "QtLoggerMixin",
+    "center_on_active_monitor"
 ]
