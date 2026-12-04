@@ -54,14 +54,19 @@ The package follows a layered execution model.
 Application
      │
      ▼
- Session Layer
+ BaseSession
      │
- ┌─────────────┬─────────────┐
- │             │             │
- ▼             ▼             ▼
-LocalSession SSHSession SystemdRunner
-     │             │             │
-     └────── Execution Layer ────┘
+ ┌─────────────┐
+ │             │
+ ▼             ▼
+LocalSession SSHSession
+     │             │
+     └──── Execution Layer ────┘
+
+SystemdRunner
+     │
+     ▼
+Session Services
 ```
 
 This architecture allows application code to remain independent from the transport, execution method, or operating environment.
@@ -70,7 +75,25 @@ This architecture allows application code to remain independent from the transpo
 
 ## 4. Components
 
-The Sessions package currently contains three primary components.
+The Sessions package currently contains four primary components.
+
+### BaseSession
+
+Defines the common session contract used by all execution providers.
+
+Primary responsibilities include:
+
+* Defining the session execution interface.
+* Providing a common abstraction for command execution.
+* Supporting transport-independent application code.
+* Establishing lifecycle requirements for session implementations.
+
+Current contract:
+
+* run_command()
+* close()
+
+All session implementations must provide these operations.
 
 ### LocalSession
 
@@ -119,7 +142,11 @@ Applications should not be concerned with whether a command executes:
 * Through systemd.
 * Through a future execution provider.
 
-Instead, application code interacts with a common execution interface.
+Instead, application code interacts with the BaseSession contract.
+
+Concrete implementations such as LocalSession and SSHSession provide
+the actual execution behavior while exposing a common interface to
+higher-level applications.
 
 ### Benefits
 
@@ -158,6 +185,16 @@ The specific implementation details are delegated to the underlying session or r
 ## 7. Design Principles
 
 The Sessions package follows several important architectural principles.
+
+### Common Session Contract
+
+All execution providers must implement the BaseSession contract.
+
+Applications should depend on BaseSession rather than concrete
+session implementations whenever practical.
+
+This allows applications to execute commands locally or remotely
+without requiring execution-specific logic.
 
 ### Unified Interfaces
 
@@ -205,10 +242,12 @@ Additional components should follow the same abstraction and result patterns est
 ```text
 sessions/
 ├── __init__.py
+├── base_session.py
 ├── local_sessions.py
 ├── ssh_sessions.py
 ├── systemd_runner.py
 └── sessions.docs/
+    ├── BaseSession.md
     ├── LocalSession.md
     ├── SSHSession.md
     └── SystemdRunner.md
@@ -223,12 +262,14 @@ The package README provides architectural documentation, while detailed implemen
 ### 10.1 Navigation
 
 * README.md
+* base_session.py
 * local_sessions.py
 * ssh_sessions.py
 * systemd_runner.py
 
 ### 10.2 Related Documents
 
+* BaseSession.md
 * [LocalSessions.md](docs/LocalSessions.md)
 * [SSHSession.md](docs/SSHSession.md)
 * [SystemdRunner.md](docs/SystemdRunner.md)

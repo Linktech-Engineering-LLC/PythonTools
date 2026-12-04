@@ -11,7 +11,7 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     container:
-      image: dad:3000/linux/leon-ci:latest
+      image: dad:3000/linux/python-ci:latest
 
     steps:
       - name: Verify toolchain
@@ -127,7 +127,7 @@ jobs:
     needs: lint
     runs-on: ubuntu-latest
     container:
-      image: dad:3000/linux/leon-ci:latest
+      image: dad:3000/linux/python-ci:latest
 
     steps:
       - name: Checkout code

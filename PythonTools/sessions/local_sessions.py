@@ -6,7 +6,7 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
  Created: 2026-04-19
- Modified: 2026-12-01
+ Modified: 2026-12-04
  File: PythonTools/sessions/local_sessions.py
  Version: 1.0.0
  Description: Description of this module
@@ -15,28 +15,37 @@
 from types import SimpleNamespace
 
 # Project Libraries
-from PythonTools.net.tools import local_command, sudo_run
+from .base_session import BaseSession
+from ..net.tools import local_command, sudo_run
 
 
-class LocalSession:
+class LocalSession(BaseSession):
     """
     Reusable local execution session.
     Provides a unified interface for running commands locally,
     with optional sudo support and injected logging.
     """
 
-    def __init__(self, logger=None, sudo_password=None):
-        """
-        :param logger: Optional logger with .debug(), .info(), .error(), etc.
-        :param sudo_password: Optional sudo password for privileged commands.
-        """
-        self.logger = logger
-        self.sudo_password = sudo_password
-
     # ------------------------------------------------------------
     # Core execution
     # ------------------------------------------------------------
-    def run(self, command: str, use_sudo: bool = False, input_text: str | None = None):
+    def run(
+        self,
+        command: str,
+        use_sudo: bool = False,
+        input_text: str | None = None,
+    ) -> SimpleNamespace:
+        return self.run_command(
+            command=command,
+            use_sudo=use_sudo,
+            input_text=input_text,
+        )
+    def run_command(
+        self,
+        command: str,
+        use_sudo: bool = False,
+        input_text: str | None = None,
+    ) -> SimpleNamespace:
         """
         Execute a command locally.
 
@@ -71,6 +80,16 @@ class LocalSession:
                     f"[LocalSession] Result code={result.code}, stdout={result.stdout}, stderr={result.stderr}"
                 )
 
+        if result is None:
+            result = SimpleNamespace(
+                msg="",
+                code=1,
+                err="sudo_run returned None",
+                stdout="",
+                stderr="sudo_run returned None",
+                returncode=1,
+                as_tuple=("", 1, "sudo_run returned None"),
+            )
         return result
 
     # ------------------------------------------------------------

@@ -6,7 +6,7 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
  Created: 2026-04-19
- Modified: 2026-12-01
+ Modified: 2026-12-04
  File: PythonTools/sessions/ssh_sessions.py
  Version: 1.0.0
  Description: Description of this module
@@ -16,8 +16,9 @@ from types import SimpleNamespace
 
 import paramiko
 
+from .base_session import BaseSession
 
-class SSHSession:
+class SSHSession(BaseSession):
     """
     Persistent SSH execution session.
     Executor controls lifecycle:
@@ -27,24 +28,34 @@ class SSHSession:
         session.close()
     """
 
-    def __init__(self, hostname, username, password=None, keyfile=None,
-                 port=22, logger=None, sudo_password=None, timeout=30):
+    def __init__(
+        self,
+        hostname,
+        username,
+        password=None,
+        keyfile=None,
+        port=22,
+        logger=None,
+        sudo_password=None,
+        timeout=30,
+    ):
+        super().__init__(
+            logger=logger,
+            sudo_password=sudo_password,
+        )
 
         self.hostname = hostname
         self.username = username
         self.password = password
         self.keyfile = keyfile
         self.port = port
-        self.logger = logger
-        self.sudo_password = sudo_password
         self.timeout = timeout
 
-        self.client = None   # Not connected yet
-
+        self.client: paramiko.SSHClient | None = None
     # ------------------------------------------------------------
     # Connection handling
     # ------------------------------------------------------------
-    def connect(self):
+    def connect(self) -> None:
         if self.logger:
             self.logger.debug(
                 f"[SSHSession] Connecting to {self.hostname}:{self.port}"
@@ -74,9 +85,27 @@ class SSHSession:
     # ------------------------------------------------------------
     # Core execution
     # ------------------------------------------------------------
-    def run(self, command: str, use_sudo: bool = False):
+    def run(
+        self,
+        command: str,
+        use_sudo: bool = False,
+        input_text: str | None = None,
+    ) -> SimpleNamespace:
+        return self.run_command(
+            command=command,
+            use_sudo=use_sudo,
+            input_text=input_text,
+        )
+    def run_command(
+        self,
+        command: str,
+        use_sudo: bool = False,
+        input_text: str | None = None,
+    ) -> SimpleNamespace:
+
         client = self._require_client()
 
+    # input_text intentionally unused
         if self.logger:
             mode = "sudo" if use_sudo else "ssh"
             self.logger.debug(f"[SSHSession] Executing ({mode}): {command}")
@@ -110,15 +139,17 @@ class SSHSession:
 
         return result
 
-    def _require_client(self):
+    def _require_client(self) -> paramiko.SSHClient:
         if self.client is None:
-            raise RuntimeError("SSHSession client is not connected")
+            raise RuntimeError(
+                "SSHSession client is not connected"
+            )
         return self.client
 
     # ------------------------------------------------------------
     # Lifecycle
     # ------------------------------------------------------------
-    def close(self):
+    def close(self) -> bool:
         if self.client:
             if self.logger:
                 self.logger.debug(f"[SSHSession] Closing connection to {self.hostname}")
