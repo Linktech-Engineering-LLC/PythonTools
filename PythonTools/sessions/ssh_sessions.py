@@ -12,11 +12,9 @@
  Description: Description of this module
 """
 
-from types import SimpleNamespace
-
 import paramiko
 
-from .base_session import BaseSession
+from .base_session import BaseSession, CommandResult
 
 class SSHSession(BaseSession):
     """
@@ -90,7 +88,7 @@ class SSHSession(BaseSession):
         command: str,
         use_sudo: bool = False,
         input_text: str | None = None,
-    ) -> SimpleNamespace:
+    ) -> CommandResult:
         return self.run_command(
             command=command,
             use_sudo=use_sudo,
@@ -101,7 +99,7 @@ class SSHSession(BaseSession):
         command: str,
         use_sudo: bool = False,
         input_text: str | None = None,
-    ) -> SimpleNamespace:
+    ) -> CommandResult:
 
         client = self._require_client()
 
@@ -122,19 +120,15 @@ class SSHSession(BaseSession):
         err = stderr.read().decode("utf-8").strip()
         code = stdout.channel.recv_exit_status()
 
-        result = SimpleNamespace(
-            msg=out,
-            code=code,
-            err=err,
+        result = CommandResult(
+            returncode=code,
             stdout=out,
             stderr=err,
-            returncode=code,
-            as_tuple=(out, code, err),
         )
 
         if self.logger:
             self.logger.debug(
-                f"[SSHSession] Result code={code}, stdout={out}, stderr={err}"
+                f"[SSHSession] Result code={result.returncode}, stdout={result.stdout}, stderr={result.stderr}"
             )
 
         return result
