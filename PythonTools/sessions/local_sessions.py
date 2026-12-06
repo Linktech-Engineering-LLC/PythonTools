@@ -6,16 +6,15 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
  Created: 2026-04-19
- Modified: 2026-12-04
+ Modified: 2026-12-06
  File: PythonTools/sessions/local_sessions.py
  Version: 1.0.0
  Description: Description of this module
 """
 # System Libraries
-from types import SimpleNamespace
 
 # Project Libraries
-from .base_session import BaseSession
+from .base_session import BaseSession, CommandResult
 from ..net.tools import local_command, sudo_run
 
 
@@ -34,7 +33,7 @@ class LocalSession(BaseSession):
         command: str,
         use_sudo: bool = False,
         input_text: str | None = None,
-    ) -> SimpleNamespace:
+    ) -> CommandResult:
         return self.run_command(
             command=command,
             use_sudo=use_sudo,
@@ -45,13 +44,13 @@ class LocalSession(BaseSession):
         command: str,
         use_sudo: bool = False,
         input_text: str | None = None,
-    ) -> SimpleNamespace:
+    ) -> CommandResult:
         """
         Execute a command locally.
 
         :param command: Shell command to run.
         :param use_sudo: Whether to run the command with sudo.
-        :return: SimpleNamespace(stdout, stderr, code, msg, returncode, as_tuple)
+        :return: CommandResult
         """
 
         if self.logger:
@@ -59,37 +58,41 @@ class LocalSession(BaseSession):
             self.logger.debug(f"[LocalSession] Executing ({mode}): {command}")
 
         if use_sudo:
-            result = sudo_run(command, sudo_password=self.sudo_password, input_text=input_text)
+            sudo_result = sudo_run(
+                command,
+                sudo_password=self.sudo_password,
+                input_text=input_text,
+            )
+
+            if sudo_result is None:
+                result = CommandResult(
+                    returncode=1,
+                    stdout="",
+                    stderr="sudo_run returned None",
+                )
+            else:
+                result = CommandResult(
+                    returncode=sudo_result.returncode,
+                    stdout=sudo_result.stdout,
+                    stderr=sudo_result.stderr,
+                )
         else:
             out, code, err = local_command(command)
-            result = SimpleNamespace(
-                msg=out,
-                code=code,
-                err=err,
+
+            result = CommandResult(
+                returncode=code,
                 stdout=out,
                 stderr=err,
-                returncode=code,
-                as_tuple=(out, code, err),
             )
-
+    
         if self.logger:
-            if result is None:
-                self.logger.debug("[LocalSession] Result is None")
-            else:
-                self.logger.debug(
-                    f"[LocalSession] Result code={result.code}, stdout={result.stdout}, stderr={result.stderr}"
-                )
-
-        if result is None:
-            result = SimpleNamespace(
-                msg="",
-                code=1,
-                err="sudo_run returned None",
-                stdout="",
-                stderr="sudo_run returned None",
-                returncode=1,
-                as_tuple=("", 1, "sudo_run returned None"),
+            self.logger.debug(
+                f"[LocalSession] Result "
+                f"code={result.returncode}, "
+                f"stdout={result.stdout}, "
+                f"stderr={result.stderr}"
             )
+    
         return result
 
     # ------------------------------------------------------------

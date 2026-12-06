@@ -5,20 +5,21 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-12-04
- Modified: 2026-12-04
+ Modified: 2026-12-06
  File: PythonTools/sessions/base_session.py
  Version: 1.0.0
  Description: The Parent Base Session from Which All Sessions are derived
 """
 
 from abc import ABC, abstractmethod
+from dataclasses import dataclass
 from types import SimpleNamespace
 
-# base_session.py
-
-from abc import ABC, abstractmethod
-from types import SimpleNamespace
-
+@dataclass
+class CommandResult:
+    returncode: int
+    stdout: str = ""
+    stderr: str = ""
 
 class BaseSession(ABC):
 
@@ -36,7 +37,7 @@ class BaseSession(ABC):
         command: str,
         use_sudo: bool = False,
         input_text: str | None = None,
-    ) -> SimpleNamespace:
+    ) -> CommandResult:
         pass
 
     @abstractmethod
