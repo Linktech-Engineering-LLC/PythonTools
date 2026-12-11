@@ -18,7 +18,8 @@ dependencies = [
     "pysnmp>=7.0",
     "requests>=2.31",
     "paramiko>=3.4",
-    "yahooquery>=2.4"
+    "yahooquery>=2.4",
+    "jsonschema>=4.26"
 ]
 [tool.setuptools.dynamic]
 version = {file = "VERSION"}
