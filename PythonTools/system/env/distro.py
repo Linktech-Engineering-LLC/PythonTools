@@ -24,6 +24,7 @@ def resolve_distro(
         )
 
     # Direct match
+    distro_key: str | None = None
     if flavor_id in family_block:
         distro_key = flavor_id
     else:
