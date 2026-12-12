@@ -10,6 +10,7 @@ Created: 2026-12-12
  Version: 1.0.0
  Description: Module description here
 """
+
 def resolve_distro(
     family: str,
     flavor_id: str,
@@ -17,7 +18,6 @@ def resolve_distro(
     distros: dict,
 ) -> tuple[str, dict]:
     family_block = distros.get(family)
-
     if not isinstance(family_block, dict):
         raise RuntimeError(
             f"No distro configuration exists for OS family '{family}'."
@@ -32,10 +32,10 @@ def resolve_distro(
             None,
         )
 
-    if not distro_key and "default" in family_block:
+    if distro_key is None and "default" in family_block:
         distro_key = "default"
 
-    if not distro_key:
+    if distro_key is None:
         raise RuntimeError(
             f"Unsupported distribution: {flavor_id}"
         )
