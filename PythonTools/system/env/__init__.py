@@ -11,6 +11,7 @@ Created: 2026-10-08
  Description: Module description here
 """
 
+from .distro import resolve_distro
 from .modes import (
     get_environment,
     get_os_details,
@@ -30,7 +31,6 @@ from .osinfo import (
     resolve_xdg,
 )
 from .userinfo import get_current_user
-from .distro import resolve_distro
 
 __all__ = [
     "get_environment",
