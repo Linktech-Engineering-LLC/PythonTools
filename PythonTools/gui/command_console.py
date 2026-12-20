@@ -174,8 +174,8 @@ class CommandConsole(QDialog):
     @Slot()
     def _on_thread_finished(self) -> None:
         self._running = False
-        self._worker = None
-        self._thread = None
+        self._thread: QThread | None = None
+        self._worker: _CommandWorker | None = None
         self.status.setText("Finished. Press Enter or click Close.")
         self.close_button.setEnabled(True)
         self.output.setFocus()
