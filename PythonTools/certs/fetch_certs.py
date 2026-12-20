@@ -5,7 +5,7 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-07-12
- Modified: 2026-12-01
+ Modified: 2026-12-20
  File: PythonTools/certs/fetch_certs.py
  Version: 1.0.0
  Description: Fetches and parses certificates
@@ -187,8 +187,13 @@ def get_ocsp_status(cert: x509.Certificate, timeout: float = 1.0) -> str:
     """
     # Extract OCSP URL from AIA
     try:
-        aia = cert.extensions.get_extension_for_oid(ExtensionOID.AUTHORITY_INFORMATION_ACCESS).value
+        aia = cert.extensions.get_extension_for_oid(
+            ExtensionOID.AUTHORITY_INFORMATION_ACCESS
+        ).value
     except x509.ExtensionNotFound:
+        return "none"
+
+    if not isinstance(aia, x509.AuthorityInformationAccess):
         return "none"
 
     ocsp_urls = [

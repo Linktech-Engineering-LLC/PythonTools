@@ -5,7 +5,7 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
  Created: 2026-06-17
- Modified: 2026-12-01
+ Modified: 2026-12-20
  File: PythonTools/market/finnhub.py
  Version: 1.0.0
  Description:
@@ -32,7 +32,7 @@ def fetch_finnhub_crypto(symbol: str,
     now = int(time.time())
     frm = now - (count * 86400)
 
-    params = {
+    params: dict[str, str | int] = {
         "symbol": symbol,
         "resolution": resolution,
         "from": frm,
@@ -70,7 +70,7 @@ def fetch_finnhub_commodity(symbol: str,
     now = int(time.time())
     frm = now - (count * 86400)
 
-    params = {
+    params: dict[str, str | int] = {
         "symbol": symbol,
         "resolution": resolution,
         "from": frm,
@@ -108,7 +108,7 @@ def fetch_finnhub_stock(symbol: str,
     now = int(time.time())
     frm = now - (count * 86400)
 
-    params = {
+    params: dict[str, str | int] = {
         "symbol": symbol,
         "resolution": resolution,
         "from": frm,
