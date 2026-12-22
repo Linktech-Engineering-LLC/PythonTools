@@ -6,7 +6,7 @@ File: normalize.py
 Author: Leon McClatchey
 Company: Linktech Engineering LLC
 Created: 2026-06-30
- Modified: 2026-06-30
+ Modified: 2026-12-22
 Required: Python 3.8+
 
 Description: Description of this module
