@@ -5,14 +5,17 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-12-22
- Modified: 2026-12-22
+ Modified: 2026-12-23
  File: PythonTools/gui/auto_height.py
  Version: 1.0.0
  Description: Module description here
 """
 
-from PySide6.QtWidgets import QPlainTextEdit
-
+from PySide6.QtWidgets import (
+    QListWidget,
+    QPlainTextEdit,
+    QSizePolicy,
+)
 
 def adjust_plain_text_height(
     editor: QPlainTextEdit,
@@ -46,3 +49,48 @@ def adjust_plain_text_height(
     )
 
     editor.setFixedHeight(height)
+    
+def adjust_list_widget_height(
+    widget: QListWidget,
+    minimum_rows: int = 1,
+    maximum_rows: int = 8,
+) -> None:
+    """
+    Adjust a QListWidget's height based on its item count.
+
+    The widget displays at least minimum_rows and at most
+    maximum_rows, scrolling when additional items exist.
+    """
+
+    if minimum_rows < 1:
+        raise ValueError("minimum_rows must be at least 1")
+
+    if maximum_rows < minimum_rows:
+        raise ValueError(
+            "maximum_rows must be greater than or equal to minimum_rows"
+        )
+
+    count = widget.count()
+
+    row_height = widget.sizeHintForRow(0)
+
+    if row_height <= 0:
+        row_height = widget.fontMetrics().height() + 6
+
+    visible_rows = max(
+        minimum_rows,
+        min(count, maximum_rows),
+    )
+
+    height = (
+        visible_rows * row_height
+        + 2 * widget.frameWidth()
+        + 4
+    )
+
+    widget.setSizePolicy(
+        QSizePolicy.Policy.Expanding,
+        QSizePolicy.Policy.Fixed,
+    )
+
+    widget.setFixedHeight(height)
