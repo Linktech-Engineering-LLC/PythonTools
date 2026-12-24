@@ -5,7 +5,7 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-12-04
- Modified: 2026-12-06
+ Modified: 2026-12-24
  File: PythonTools/sessions/base_session.py
  Version: 1.0.0
  Description: The Parent Base Session from Which All Sessions are derived
@@ -13,7 +13,7 @@ Created: 2026-12-04
 
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-from types import SimpleNamespace
+
 
 @dataclass
 class CommandResult:

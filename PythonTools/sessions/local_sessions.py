@@ -6,7 +6,7 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
  Created: 2026-04-19
- Modified: 2026-12-06
+ Modified: 2026-12-24
  File: PythonTools/sessions/local_sessions.py
  Version: 1.0.0
  Description: Description of this module
@@ -14,8 +14,8 @@
 # System Libraries
 
 # Project Libraries
-from .base_session import BaseSession, CommandResult
 from ..net.tools import local_command, sudo_run
+from .base_session import BaseSession, CommandResult
 
 
 class LocalSession(BaseSession):

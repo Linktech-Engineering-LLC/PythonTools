@@ -6,7 +6,7 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
  Created: 2026-04-19
- Modified: 2026-12-04
+ Modified: 2026-12-24
  File: PythonTools/sessions/ssh_sessions.py
  Version: 1.0.0
  Description: Description of this module
@@ -15,6 +15,7 @@
 import paramiko
 
 from .base_session import BaseSession, CommandResult
+
 
 class SSHSession(BaseSession):
     """

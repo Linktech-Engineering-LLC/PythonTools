@@ -5,7 +5,7 @@
  Author: Leon McClatchey
  Company: Linktech Engineering LLC
 Created: 2026-10-08
- Modified: 2026-12-12
+ Modified: 2026-12-24
  File: PythonTools/system/env/__init__.py
  Version: 1.0.0
  Description: Module description here
@@ -34,6 +34,6 @@ from .userinfo import get_current_user
 
 __all__ = [
     "get_environment",
-    "resolve_xdg",
-    "resolve_distro"
+    "resolve_distro",
+    "resolve_xdg"
 ]
